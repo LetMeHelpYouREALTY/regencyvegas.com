@@ -398,7 +398,7 @@ export default function HomePage() {
                 href="/selling"
                 className="inline-flex items-center text-base font-semibold text-amber-300 hover:text-amber-200"
               >
-                Learn about selling in Regency
+                What&apos;s my Regency at Summerlin home worth?
                 <svg
                   className="ml-2 h-5 w-5"
                   fill="none"
