@@ -2,6 +2,18 @@ import { AGENT, COMMUNITY, PHONE, COLLECTIONS, SITE_URL } from "./constants";
 
 const HOME_META_DESCRIPTION = `Browse ${COMMUNITY.name} 55+ homes in The Cliffs, Summerlin. Guard-gated Toll Brothers community with resort amenities. Call ${PHONE.marketing}.`;
 
+const BRAND_TITLE_SUFFIX = ` | ${AGENT.name}`;
+const MAX_TITLE_LENGTH = 60;
+
+// Search results cut titles off past ~60 characters, so the brand is only appended when it fits.
+function brandedTitle(title) {
+  const branded = `${title}${BRAND_TITLE_SUFFIX}`;
+  if (title.includes(AGENT.name) || branded.length > MAX_TITLE_LENGTH) {
+    return title;
+  }
+  return branded;
+}
+
 function leafBreadcrumb(name, path) {
   return [{ name: "Home", path: "/" }, { name, path }];
 }
@@ -17,7 +29,7 @@ function floorPlanBreadcrumb(name, path) {
 export const baseMetadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    template: "%s | Regency at Summerlin | Dr. Jan Duffy",
+    template: `%s${BRAND_TITLE_SUFFIX}`,
     default: "Regency at Summerlin 55+ Homes for Sale in Las Vegas",
   },
   description: HOME_META_DESCRIPTION,
@@ -77,7 +89,7 @@ export function generatePageMetadata({ title, description, path, image }) {
   };
 
   return {
-    title,
+    title: { absolute: brandedTitle(title) },
     description,
     openGraph,
     twitter: {
@@ -100,7 +112,7 @@ export const PAGE_SEO = {
   },
   homesForSale: {
     title: "Homes for Sale in Regency at Summerlin",
-    description: `View all current listings in ${COMMUNITY.name}, a Toll Brothers 55+ guard-gated community with ${COMMUNITY.totalHomes} single-story homes. Updated frequently from the Las Vegas MLS. Call ${PHONE.marketing}.`,
+    description: `Current listings in ${COMMUNITY.name}, a Toll Brothers 55+ guard-gated community of ${COMMUNITY.totalHomes} single-story homes, from the Las Vegas MLS. Call ${PHONE.marketing}.`,
     path: "/homes-for-sale",
     breadcrumbs: leafBreadcrumb("Homes for Sale", "/homes-for-sale"),
   },
@@ -136,13 +148,13 @@ export const PAGE_SEO = {
   },
   amenities: {
     title: "Amenities at Regency at Summerlin | 22,000 Sq Ft Clubhouse",
-    description: `Resort-style amenities at ${COMMUNITY.name}: 22,000 sq ft clubhouse, indoor/outdoor pools, tennis, pickleball, fitness center, lifestyle director. Call ${PHONE.marketing}.`,
+    description: `Amenities at ${COMMUNITY.name}: 22,000 sq ft clubhouse, indoor/outdoor pools, tennis, pickleball, fitness center, lifestyle director. Call ${PHONE.marketing}.`,
     path: "/amenities",
     breadcrumbs: leafBreadcrumb("Amenities", "/amenities"),
   },
   lifestyle: {
     title: "Active Adult Lifestyle at Regency at Summerlin",
-    description: `Discover the 55+ lifestyle at ${COMMUNITY.name}. Full calendar of activities, clubs, fitness classes, social events. On-site lifestyle director. Call ${PHONE.marketing}.`,
+    description: `The 55+ lifestyle at ${COMMUNITY.name}. Full calendar of activities, clubs, fitness classes, social events. On-site lifestyle director. Call ${PHONE.marketing}.`,
     path: "/lifestyle",
     breadcrumbs: leafBreadcrumb("Lifestyle", "/lifestyle"),
   },
@@ -187,8 +199,8 @@ export const PAGE_SEO = {
     breadcrumbs: leafBreadcrumb("Market Report", "/market-report"),
   },
   compare: {
-    title: "Compare 55+ Communities in Las Vegas | Regency vs Sun City vs Heritage",
-    description: `Compare ${COMMUNITY.name} to Sun City, Heritage at Stonebridge, Reverence, and other Las Vegas 55+ communities. Expert guidance from Dr. Jan Duffy. Call ${PHONE.marketing}.`,
+    title: "Las Vegas 55+ Communities: Regency vs Sun City vs Heritage",
+    description: `Compare ${COMMUNITY.name} to Sun City, Heritage at Stonebridge, Reverence and other Las Vegas 55+ communities with Dr. Jan Duffy. Call ${PHONE.marketing}.`,
     path: "/compare-55-communities",
     breadcrumbs: leafBreadcrumb("Compare 55+ Communities", "/compare-55-communities"),
   },
