@@ -41,7 +41,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 text-sm mb-8">
           {/* 55+ Communities */}
           <div>
-            <h4 className="font-bold text-white mb-3 text-base">55+ Communities</h4>
+            <h2 className="font-bold text-white mb-3 text-base">55+ Communities</h2>
             <ul className="space-y-2">
               <li>
                 <span className="text-amber-400 font-semibold">Regency at Summerlin</span>
@@ -92,7 +92,7 @@ export default function Footer() {
 
           {/* Summerlin */}
           <div>
-            <h4 className="font-bold text-white mb-3 text-base">Summerlin</h4>
+            <h2 className="font-bold text-white mb-3 text-base">Summerlin</h2>
             <ul className="space-y-2">
               <li>
                 <a
@@ -149,7 +149,7 @@ export default function Footer() {
 
           {/* Henderson */}
           <div>
-            <h4 className="font-bold text-white mb-3 text-base">Henderson</h4>
+            <h2 className="font-bold text-white mb-3 text-base">Henderson</h2>
             <ul className="space-y-2">
               <li>
                 <a
@@ -206,7 +206,7 @@ export default function Footer() {
 
           {/* North Las Vegas */}
           <div>
-            <h4 className="font-bold text-white mb-3 text-base">North Las Vegas</h4>
+            <h2 className="font-bold text-white mb-3 text-base">North Las Vegas</h2>
             <ul className="space-y-2">
               <li>
                 <a
@@ -263,7 +263,7 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-bold text-white mb-3 text-base">Services</h4>
+            <h2 className="font-bold text-white mb-3 text-base">Services</h2>
             <ul className="space-y-2">
               <li>
                 <a
@@ -320,7 +320,7 @@ export default function Footer() {
 
           {/* Luxury */}
           <div>
-            <h4 className="font-bold text-white mb-3 text-base">Luxury</h4>
+            <h2 className="font-bold text-white mb-3 text-base">Luxury</h2>
             <ul className="space-y-2">
               <li>
                 <a
@@ -370,7 +370,7 @@ export default function Footer() {
         <div className="border-t border-stone-700 pt-8 mt-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
             <div>
-              <h4 className="font-bold text-white mb-3">Regency at Summerlin</h4>
+              <h2 className="font-bold text-white mb-3">Regency at Summerlin</h2>
               <ul className="space-y-2">
                 <li>
                   <Link href="/homes-for-sale" className="text-gray-300 hover:text-amber-400 transition-colors">
@@ -395,7 +395,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-white mb-3">Collections</h4>
+              <h2 className="font-bold text-white mb-3">Collections</h2>
               <ul className="space-y-2">
                 <li>
                   <Link href="/summit-collection" className="text-gray-300 hover:text-amber-400 transition-colors">
@@ -420,7 +420,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-white mb-3">Resources</h4>
+              <h2 className="font-bold text-white mb-3">Resources</h2>
               <ul className="space-y-2">
                 <li>
                   <Link href="/buying-guide" className="text-gray-300 hover:text-amber-400 transition-colors">
@@ -445,7 +445,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <h4 className="font-bold text-white mb-3">About</h4>
+              <h2 className="font-bold text-white mb-3">About</h2>
               <ul className="space-y-2">
                 <li>
                   <Link href="/about" className="text-gray-300 hover:text-amber-400 transition-colors">
