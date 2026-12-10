@@ -148,13 +148,9 @@ export function generateBreadcrumbSchema(items) {
 export function generateFloorPlanSchema(plan) {
   const base = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "RealEstateListing",
     name: `${plan.name} - ${COMMUNITY.name}`,
     description: plan.description,
-    brand: {
-      "@type": "Brand",
-      name: "Toll Brothers",
-    },
   };
   if (plan.priceMin && plan.priceMax) {
     return {
