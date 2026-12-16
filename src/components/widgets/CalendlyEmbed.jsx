@@ -1,9 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { calendlyUrl } from "@/lib/calendly";
 import { ensureCalendlyReady } from "@/lib/calendly-client";
+
+function bindCalendlyResize(parentId, minHeight) {
+  const onMessage = (event) => {
+    if (event.origin !== "https://calendly.com") return;
+    const data = event.data;
+    if (!data || typeof data !== "object") return;
+
+    const parent = document.getElementById(parentId);
+    if (!parent) return;
+    const iframe = parent.querySelector("iframe");
+    if (!iframe || event.source !== iframe.contentWindow) return;
+
+    if (data.event === "calendly.page_height" && data.payload?.height) {
+      const host = parent.closest(".calendly-regency-host");
+      const next = Math.max(minHeight, Number(data.payload.height));
+      if (host instanceof HTMLElement) {
+        host.style.height = `${next}px`;
+        host.style.minHeight = `${next}px`;
+      }
+    }
+  };
+
+  window.addEventListener("message", onMessage);
+  return () => window.removeEventListener("message", onMessage);
+}
 
 export default function CalendlyEmbed({
   eventKey,
@@ -13,10 +38,12 @@ export default function CalendlyEmbed({
 }) {
   const url = calendlyUrl(eventKey, utmContent);
   const parentId = `calendly-inline-${utmContent}`;
+  const hostRef = useRef(null);
   const [status, setStatus] = useState("loading"); // loading | ready | error
 
   useEffect(() => {
     let cancelled = false;
+    let removeResizeListener = () => {};
     setStatus("loading");
 
     ensureCalendlyReady().then((ready) => {
@@ -30,10 +57,32 @@ export default function CalendlyEmbed({
         setStatus("error");
         return;
       }
+
       parent.replaceChildren();
+
       try {
         window.Calendly.initInlineWidget({ url, parentElement: parent });
-        setStatus("ready");
+        removeResizeListener = bindCalendlyResize(parentId, minHeight);
+
+        const markReady = () => {
+          if (!cancelled) setStatus("ready");
+        };
+
+        if (parent.querySelector("iframe")) {
+          markReady();
+        } else {
+          const observer = new MutationObserver(() => {
+            if (parent.querySelector("iframe")) {
+              markReady();
+              observer.disconnect();
+            }
+          });
+          observer.observe(parent, { childList: true, subtree: true });
+          setTimeout(() => {
+            observer.disconnect();
+            markReady();
+          }, 8000);
+        }
       } catch {
         setStatus("error");
       }
@@ -41,8 +90,9 @@ export default function CalendlyEmbed({
 
     return () => {
       cancelled = true;
+      removeResizeListener();
     };
-  }, [url, parentId, utmContent]);
+  }, [url, parentId, utmContent, minHeight]);
 
   if (status === "error") {
     return (
@@ -66,9 +116,13 @@ export default function CalendlyEmbed({
   }
 
   return (
-    <div className="relative w-full" style={{ minHeight: `${minHeight}px` }}>
+    <div
+      ref={hostRef}
+      className="calendly-regency-host relative w-full rounded-xl border border-stone-700 bg-white shadow-sm"
+      style={{ height: `${minHeight}px`, minHeight: `${minHeight}px` }}
+    >
       {status === "loading" && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-xl border border-stone-700 bg-luxury-900">
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-xl bg-luxury-900">
           <div className="relative mb-4 h-10 w-10">
             <div className="absolute inset-0 rounded-full border-4 border-stone-700" />
             <div className="absolute inset-0 animate-spin rounded-full border-4 border-amber-500 border-t-transparent" />
@@ -76,11 +130,7 @@ export default function CalendlyEmbed({
           <p className="text-sm text-gray-200">Loading scheduler…</p>
         </div>
       )}
-      <div
-        id={parentId}
-        className={`h-full w-full overflow-hidden rounded-xl border border-stone-700 bg-white ${className}`}
-        style={{ minHeight: `${minHeight}px` }}
-      />
+      <div id={parentId} className={`calendly-regency-mount h-full w-full ${className}`} />
     </div>
   );
 }

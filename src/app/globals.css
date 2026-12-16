@@ -123,6 +123,32 @@ realscout-office-listings * {
   line-height: 1.5 !important;
 }
 
+/* Calendly inline embed — parent needs explicit height so iframe height:100% works */
+.calendly-regency-mount {
+  height: 100%;
+  min-height: 100%;
+  width: 100%;
+}
+
+.calendly-regency-host .calendly-inline-widget,
+.calendly-regency-mount .calendly-inline-widget {
+  height: 100% !important;
+  min-height: 100% !important;
+  width: 100% !important;
+}
+
+.calendly-regency-host .calendly-inline-widget iframe,
+.calendly-regency-mount .calendly-inline-widget iframe {
+  height: 100% !important;
+  min-height: 100% !important;
+  width: 100% !important;
+}
+
+.calendly-regency-host:has(iframe) .calendly-spinner,
+.calendly-regency-mount:has(iframe) .calendly-spinner {
+  display: none !important;
+}
+
 /* RealScout simple search styling */
 realscout-simple-search {
   --rs-ss-font-primary-color: #1a365d;

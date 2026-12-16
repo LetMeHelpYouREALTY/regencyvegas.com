@@ -15,7 +15,7 @@ export default function CalendlySection({
       className="border-t border-stone-800 bg-luxury-900/50 py-12 md:py-16"
       aria-labelledby={`calendly-heading-${utmContent}`}
     >
-      <div className="mx-auto max-w-4xl px-4">
+      <div className="mx-auto max-w-5xl px-4">
         <Heading
           id={`calendly-heading-${utmContent}`}
           className="mb-2 font-playfair text-2xl text-white md:text-3xl"
