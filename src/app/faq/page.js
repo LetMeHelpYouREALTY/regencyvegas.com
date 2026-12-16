@@ -1,5 +1,4 @@
 import { AGENT, COMMUNITY, PHONE } from "@/lib/constants";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
 import { generateFAQSchema } from "@/lib/schema";
@@ -89,13 +88,10 @@ export default function FaqPage() {
       calendlyEventKey={CALENDLY_BUYER_ADVICE}
       calendlyUtmContent="faq"
       extraHead={
-        <>
-          <BreadcrumbJsonLd items={PAGE_SEO.faq.breadcrumbs} />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-          />
-        </>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
       }
     >
       <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -19,7 +18,6 @@ export default function CompareCommunitiesPage() {
       calendlyEventKey={CALENDLY_BUYER_ADVICE}
       calendlyUtmContent="compare-55"
       contentClassName="mx-auto max-w-7xl px-4 py-12 md:py-16"
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.compare.breadcrumbs} />}
     >
       <h2 className="mb-4 font-playfair text-2xl text-white md:text-3xl">
         How does Regency compare on price, builder, and scale?

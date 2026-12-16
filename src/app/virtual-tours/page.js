@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -17,7 +16,6 @@ export default function VirtualToursPage() {
       heroKey="virtualTours"
       calendlyEventKey={CALENDLY_BUYER_TOUR}
       calendlyUtmContent="virtual-tours"
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.virtualTours.breadcrumbs} />}
     >
       <div className="grid gap-8 md:grid-cols-2 md:items-center">
         <div>

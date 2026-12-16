@@ -1,5 +1,4 @@
 import Link from "next/link";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -16,7 +15,6 @@ export default function HoaFeesPage() {
       heroKey="hoaFees"
       calendlyEventKey={CALENDLY_MARKET}
       calendlyUtmContent="hoa-fees"
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.hoaFees.breadcrumbs} />}
     >
       <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
         What do Regency HOA fees cover?

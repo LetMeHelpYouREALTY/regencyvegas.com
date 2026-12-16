@@ -1,5 +1,4 @@
 import { COLLECTIONS, COMMUNITY } from "@/lib/constants";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import CollectionFloorPlanContent from "@/components/sections/CollectionFloorPlanContent";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -27,13 +26,10 @@ export default function PinnacleCollectionPage() {
       calendlyUtmContent="pinnacle-collection"
       listingsProps={{ priceMin: col.priceRange.min, priceMax: COMMUNITY.price.max }}
       extraHead={
-        <>
-          <BreadcrumbJsonLd items={PAGE_SEO.pinnacle.breadcrumbs} />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-          />
-        </>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
       }
     >
       <CollectionFloorPlanContent

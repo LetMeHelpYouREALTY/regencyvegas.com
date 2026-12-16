@@ -5,6 +5,9 @@ import AeoContentBlocks from "@/components/seo/AeoContentBlocks";
 import GeoLocalBlock from "@/components/seo/GeoLocalBlock";
 import PageStructuredData from "@/components/seo/PageStructuredData";
 import InternalLinkHub from "@/components/seo/InternalLinkHub";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import BreadcrumbTrail from "@/components/seo/BreadcrumbTrail";
+import { generateAeoFaqSchema } from "@/lib/schema";
 import { PAGE_HEROES } from "@/lib/page-heroes";
 import { getPageSeoForHero } from "@/lib/seo-hero-map";
 import { PAGE_AEO_SECTIONS } from "@/lib/page-aeo-sections";
@@ -24,10 +27,15 @@ export default function LuxuryInteriorPage({
 }) {
   const hero = { ...PAGE_HEROES[heroKey], ...heroOverrides };
   const pageSeo = getPageSeoForHero(heroKey);
-  const listingAeo = PAGE_AEO_SECTIONS[heroKey]?.[0]?.answer;
+  const aeoSections = PAGE_AEO_SECTIONS[heroKey];
+  const listingAeo = aeoSections?.[0]?.answer;
   const listingsWithAeo = listingAeo
     ? { leadAnswer: listingAeo, ...listingsProps }
     : listingsProps;
+  const aeoFaqSchema =
+    showAeoBlocks && heroKey !== "faq" && heroKey !== "amenities"
+      ? generateAeoFaqSchema(aeoSections)
+      : null;
 
   return (
     <main className="bg-luxury-black">
@@ -38,7 +46,21 @@ export default function LuxuryInteriorPage({
           description={pageSeo.description}
         />
       ) : null}
+      {pageSeo?.breadcrumbs ? <BreadcrumbJsonLd items={pageSeo.breadcrumbs} /> : null}
+      {aeoFaqSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(aeoFaqSchema) }}
+        />
+      ) : null}
       {extraHead}
+      {pageSeo?.breadcrumbs ? (
+        <div className="border-b border-stone-800 bg-luxury-black">
+          <div className="mx-auto max-w-6xl px-4">
+            <BreadcrumbTrail items={pageSeo.breadcrumbs} />
+          </div>
+        </div>
+      ) : null}
       <LuxuryPageHero {...hero} />
       <PostHeroListings {...listingsWithAeo} />
       <div className={contentClassName}>

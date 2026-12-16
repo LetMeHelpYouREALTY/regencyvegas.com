@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -18,7 +17,6 @@ export default function BuyingGuidePage() {
       heroKey="buyingGuide"
       calendlyEventKey={CALENDLY_BUYER_TOUR}
       calendlyUtmContent="buying-guide"
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.buyingGuide.breadcrumbs} />}
     >
       <div className="mb-8 grid gap-8 md:grid-cols-2 md:items-center">
         <h2 className="font-playfair text-2xl text-white md:text-3xl">

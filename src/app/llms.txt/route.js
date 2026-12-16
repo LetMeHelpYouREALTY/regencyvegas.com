@@ -40,7 +40,14 @@ const body = `# Regency at Summerlin | Dr. Jan Duffy, Luxury REALTOR®
 - [Blog](${SITE_URL}/blog)
 
 ## Internal linking strategy (for crawlers)
-Each page links back to its parent pillar and 4–6 related URLs with localized anchor text (listings ↔ collections ↔ buying/selling ↔ HOA/location). Sitemap: ${SITE_URL}/sitemap.xml
+Each page links back to its parent pillar and 4–6 related URLs with localized anchor text (listings ↔ collections ↔ buying/selling ↔ HOA/location).
+
+## Google Search Console
+- Sitemap (submit in GSC → Sitemaps): ${SITE_URL}/sitemap.xml
+- robots.txt: ${SITE_URL}/robots.txt
+- Canonical + WebPage JSON-LD on every indexable URL
+- Visible HTML breadcrumbs + BreadcrumbList schema on interior pages
+- Set env GOOGLE_SITE_VERIFICATION for HTML tag ownership verification in Vercel
 
 ## Contact (NAP = Google Business Profile)
 - Phone: 702-500-1955

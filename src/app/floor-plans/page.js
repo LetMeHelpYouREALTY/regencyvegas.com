@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COLLECTIONS, COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -17,7 +16,6 @@ export default function FloorPlansPage() {
       heroKey="floorPlans"
       calendlyEventKey={CALENDLY_BUYER_ADVICE}
       calendlyUtmContent="floor-plans"
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.floorPlans.breadcrumbs} />}
     >
       <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
         Nine single-story plans across three collections

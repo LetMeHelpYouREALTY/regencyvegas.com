@@ -1,4 +1,5 @@
 import { AGENT, COMMUNITY, PHONE, COLLECTIONS, SITE_URL } from "./constants";
+import { getGoogleSiteVerification, googleBotRobots } from "./search-console";
 
 const HOME_META_DESCRIPTION = `Dr. Jan Duffy, luxury Regency at Summerlin REALTOR®. Toll Brothers 55+ resales, MLS listings, tours & pricing in The Cliffs. Call ${PHONE.marketing}.`;
 
@@ -63,9 +64,14 @@ export const baseMetadata = {
     card: "summary_large_image",
     images: ["/images/hero-mountain.jpg"],
   },
-  robots: {
-    index: true,
-    follow: true,
+  robots: googleBotRobots,
+  verification: getGoogleSiteVerification(),
+  category: "Real Estate",
+  other: {
+    "geo.region": "US-NV",
+    "geo.placename": "Las Vegas",
+    "geo.position": "36.066444;-115.313180",
+    ICBM: "36.066444, -115.313180",
   },
 };
 
@@ -101,6 +107,7 @@ export function generatePageMetadata({ title, description, path, image }) {
     alternates: {
       canonical: `${SITE_URL}${path}`,
     },
+    robots: googleBotRobots,
   };
 }
 

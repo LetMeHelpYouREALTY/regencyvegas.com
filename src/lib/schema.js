@@ -34,6 +34,22 @@ export const websiteSchema = {
   about: [{ "@id": LOCAL_BUSINESS_SCHEMA_ID }, regencyPlace],
 };
 
+export function generateAeoFaqSchema(sections) {
+  if (!sections?.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: sections.map((block) => ({
+      "@type": "Question",
+      name: block.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: [block.answer, block.body].filter(Boolean).join(" "),
+      },
+    })),
+  };
+}
+
 const openingHoursSpecification = [
   {
     "@type": "OpeningHoursSpecification",

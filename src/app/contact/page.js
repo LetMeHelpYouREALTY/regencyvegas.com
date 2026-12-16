@@ -1,8 +1,10 @@
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import BreadcrumbTrail from "@/components/seo/BreadcrumbTrail";
 import AeoContentBlocks from "@/components/seo/AeoContentBlocks";
 import PageStructuredData from "@/components/seo/PageStructuredData";
 import InternalLinkHub from "@/components/seo/InternalLinkHub";
 import { PAGE_AEO_SECTIONS } from "@/lib/page-aeo-sections";
+import { generateAeoFaqSchema } from "@/lib/schema";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
 import PostHeroListings from "@/components/sections/PostHeroListings";
 import CalendlySection from "@/components/sections/CalendlySection";
@@ -29,6 +31,7 @@ export default function ContactPage() {
   const hero = PAGE_HEROES.contact;
 
   const contactListingAnswer = PAGE_AEO_SECTIONS.contact[0]?.answer;
+  const contactAeoFaq = generateAeoFaqSchema(PAGE_AEO_SECTIONS.contact);
 
   return (
     <main className="bg-luxury-black">
@@ -38,6 +41,17 @@ export default function ContactPage() {
         description={PAGE_SEO.contact.description}
       />
       <BreadcrumbJsonLd items={PAGE_SEO.contact.breadcrumbs} />
+      {contactAeoFaq ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(contactAeoFaq) }}
+        />
+      ) : null}
+      <div className="border-b border-stone-800 bg-luxury-black">
+        <div className="mx-auto max-w-6xl px-4">
+          <BreadcrumbTrail items={PAGE_SEO.contact.breadcrumbs} />
+        </div>
+      </div>
       <LuxuryPageHero {...hero} />
       <PostHeroListings
         title={`Searching ${COMMUNITY.name}? Start With Live Listings`}

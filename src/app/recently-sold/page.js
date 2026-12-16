@@ -1,4 +1,3 @@
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -21,7 +20,6 @@ export default function RecentlySoldPage() {
           "Live feed focuses on active inventory; call for a custom sold report with closed prices and days on market.",
         listingStatus: "For Sale",
       }}
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.recentlySold.breadcrumbs} />}
     >
       <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
         Why closed sales matter in Regency

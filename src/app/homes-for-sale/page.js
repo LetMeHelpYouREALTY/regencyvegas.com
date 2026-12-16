@@ -1,5 +1,4 @@
 import Link from "next/link";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -16,7 +15,6 @@ export default function HomesForSalePage() {
       heroKey="homesForSale"
       calendlyEventKey={CALENDLY_BUYER_TOUR}
       calendlyUtmContent="homes-for-sale"
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.homesForSale.breadcrumbs} />}
     >
       <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
         How do you buy a resale home in Regency?

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
 import TrackedPhoneLink from "@/components/ui/TrackedPhoneLink";
@@ -65,7 +64,6 @@ export default function ExploreLasVegas() {
       calendlyEventKey={CALENDLY_BUYER_ADVICE}
       calendlyUtmContent="explore-las-vegas"
       contentClassName="mx-auto max-w-7xl px-4 py-12 md:py-16"
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.exploreLasVegas.breadcrumbs} />}
     >
       <h2 className="mb-4 text-center font-playfair text-2xl text-white md:text-3xl">
         Dr. Jan&apos;s Las Vegas network — start in Regency

@@ -484,6 +484,11 @@ export default function Footer() {
         <p className="mt-2 text-xs text-gray-400">
           &quot;Let Me Help You!&quot; — Empower, Protect, Stress-Free Home Buying & Selling
         </p>
+        <p className="mt-2">
+          <Link href="/sitemap.xml" className="text-xs text-gray-500 hover:text-amber-400">
+            XML sitemap
+          </Link>
+        </p>
       </div>
     </footer>
   );

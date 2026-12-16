@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -17,7 +16,6 @@ export default function LifestylePage() {
       heroKey="lifestyle"
       calendlyEventKey={CALENDLY_BUYER_ADVICE}
       calendlyUtmContent="lifestyle"
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.lifestyle.breadcrumbs} />}
     >
       <div className="grid gap-8 md:grid-cols-2 md:items-center">
         <div>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { BUSINESS, COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -18,7 +17,6 @@ export default function LocationPage() {
       heroKey="location"
       calendlyEventKey={CALENDLY_BUYER_TOUR}
       calendlyUtmContent="location"
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.location.breadcrumbs} />}
     >
       <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
         The Cliffs village, Summerlin South ({COMMUNITY.zipCode})

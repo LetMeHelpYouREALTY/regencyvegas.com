@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -36,13 +35,10 @@ export default function AmenitiesPage() {
       calendlyEventKey={CALENDLY_BUYER_TOUR}
       calendlyUtmContent="amenities"
       extraHead={
-        <>
-          <BreadcrumbJsonLd items={PAGE_SEO.amenities.breadcrumbs} />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(amenitiesFaqSchema) }}
-          />
-        </>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(amenitiesFaqSchema) }}
+        />
       }
     >
       <div className="grid gap-10 md:grid-cols-2 md:items-center">

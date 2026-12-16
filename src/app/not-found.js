@@ -4,6 +4,10 @@ import { NAV_LINKS } from '@/lib/constants';
 export const metadata = {
   title: '404 - Page Not Found | Regency at Summerlin',
   description: 'The page you are looking for could not be found.',
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function NotFound() {

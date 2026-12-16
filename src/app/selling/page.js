@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { COMMUNITY, PHONE } from "@/lib/constants";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
 import { CALENDLY_SELLER } from "@/lib/calendly";
@@ -16,7 +15,6 @@ export default function SellingPage() {
       heroKey="selling"
       calendlyEventKey={CALENDLY_SELLER}
       calendlyUtmContent="selling"
-      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.selling.breadcrumbs} />}
     >
       <div className="grid gap-10 md:grid-cols-2 md:items-center">
         <div>
