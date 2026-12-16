@@ -4,18 +4,18 @@ import { useEffect, useId, useRef, useState } from "react";
 import { AGENT, COMMUNITY, PHONE } from "@/lib/constants";
 import TrackedPhoneLink from "@/components/ui/TrackedPhoneLink";
 import { ensureRealScoutOfficeListings } from "@/lib/realscout-client";
+import LazyWhenVisible from "@/components/ui/LazyWhenVisible";
 
-export default function RealScoutListings({
-  priceMin = COMMUNITY.price.min,
-  priceMax = COMMUNITY.price.max,
-  sortOrder = "NEWEST",
-  listingStatus = "For Sale",
-  propertyTypes = ",SFR",
-  className = "",
+function RealScoutListingsMounted({
+  priceMin,
+  priceMax,
+  sortOrder,
+  listingStatus,
+  propertyTypes,
 }) {
   const widgetRef = useRef(null);
   const instanceId = useId();
-  const [status, setStatus] = useState("loading"); // loading | ready | error
+  const [status, setStatus] = useState("loading");
 
   useEffect(() => {
     let cancelled = false;
@@ -78,7 +78,7 @@ export default function RealScoutListings({
   }, [status]);
 
   return (
-    <div className={`realscout-container relative min-h-[320px] w-full ${className}`}>
+    <>
       {status === "loading" && (
         <div className="flex flex-col items-center justify-center py-16 text-gray-300">
           <div className="relative mb-4 h-12 w-12">
@@ -122,6 +122,31 @@ export default function RealScoutListings({
           price-max={priceMax.toString()}
         />
       </div>
-    </div>
+    </>
+  );
+}
+
+export default function RealScoutListings({
+  priceMin = COMMUNITY.price.min,
+  priceMax = COMMUNITY.price.max,
+  sortOrder = "NEWEST",
+  listingStatus = "For Sale",
+  propertyTypes = ",SFR",
+  className = "",
+}) {
+  return (
+    <LazyWhenVisible
+      className={`realscout-container relative min-h-[320px] w-full ${className}`}
+      minHeight={320}
+      rootMargin="400px 0px"
+    >
+      <RealScoutListingsMounted
+        priceMin={priceMin}
+        priceMax={priceMax}
+        sortOrder={sortOrder}
+        listingStatus={listingStatus}
+        propertyTypes={propertyTypes}
+      />
+    </LazyWhenVisible>
   );
 }

@@ -7,7 +7,7 @@ import { PAGE_AEO_SECTIONS } from "@/lib/page-aeo-sections";
 import { generateAeoFaqSchema } from "@/lib/schema";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
 import PostHeroListings from "@/components/sections/PostHeroListings";
-import CalendlySection from "@/components/sections/CalendlySection";
+import CalendlyTabbedHub from "@/components/sections/CalendlyTabbedHub";
 import { PAGE_HEROES } from "@/lib/page-heroes";
 import { AGENT, BUSINESS, PHONE, COMMUNITY } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
@@ -124,20 +124,13 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <CalendlySection
-        eventKey={CALENDLY_BUYER_TOUR}
-        utmContent="contact-showing"
-        headingLevel="h2"
-      />
-      <CalendlySection
-        eventKey={CALENDLY_BUYER_ADVICE}
-        utmContent="contact-buyer-consult"
-        headingLevel="h2"
-      />
-      <CalendlySection
-        eventKey={CALENDLY_SELLER}
-        utmContent="contact-listing"
-        headingLevel="h2"
+      <CalendlyTabbedHub
+        HeadingTag="h2"
+        items={[
+          { eventKey: CALENDLY_BUYER_TOUR, utmContent: "contact-showing" },
+          { eventKey: CALENDLY_BUYER_ADVICE, utmContent: "contact-buyer-consult" },
+          { eventKey: CALENDLY_SELLER, utmContent: "contact-listing" },
+        ]}
       />
       <InternalLinkHub seoKey="contact" />
       <AeoContentBlocks seoKey="contact" />

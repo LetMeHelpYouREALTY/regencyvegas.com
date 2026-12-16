@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import PostHeroListings from "@/components/sections/PostHeroListings";
-import CalendlySection from "@/components/sections/CalendlySection";
+import CalendlyTabbedHub from "@/components/sections/CalendlyTabbedHub";
 import AeoContentBlocks from "@/components/seo/AeoContentBlocks";
 import GeoLocalBlock from "@/components/seo/GeoLocalBlock";
 import PageStructuredData from "@/components/seo/PageStructuredData";
@@ -169,9 +169,13 @@ export default function HomePage() {
 
       <PostHeroListings leadAnswer={homeListingAnswer} />
 
-      <CalendlySection eventKey={CALENDLY_BUYER_TOUR} utmContent="home-showing" />
-      <CalendlySection eventKey={CALENDLY_BUYER_ADVICE} utmContent="home-buyer-consult" />
-      <CalendlySection eventKey={CALENDLY_SELLER} utmContent="home-listing" />
+      <CalendlyTabbedHub
+        items={[
+          { eventKey: CALENDLY_BUYER_TOUR, utmContent: "home-showing" },
+          { eventKey: CALENDLY_BUYER_ADVICE, utmContent: "home-buyer-consult" },
+          { eventKey: CALENDLY_SELLER, utmContent: "home-listing" },
+        ]}
+      />
 
       {/* Quick stats */}
       <section className="bg-luxury-black py-8 md:py-10">

@@ -3,8 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AGENT } from "@/lib/constants";
 import { ensureRealScoutSimpleSearch } from "@/lib/realscout-client";
+import LazyWhenVisible from "@/components/ui/LazyWhenVisible";
 
-export default function RealScoutSimpleSearch({ className = "" }) {
+function RealScoutSimpleSearchMounted({ className }) {
   const widgetRef = useRef(null);
   const instanceId = useId();
   const [status, setStatus] = useState("loading");
@@ -57,5 +58,13 @@ export default function RealScoutSimpleSearch({ className = "" }) {
         />
       </div>
     </div>
+  );
+}
+
+export default function RealScoutSimpleSearch({ className = "" }) {
+  return (
+    <LazyWhenVisible minHeight={200} rootMargin="400px 0px">
+      <RealScoutSimpleSearchMounted className={className} />
+    </LazyWhenVisible>
   );
 }

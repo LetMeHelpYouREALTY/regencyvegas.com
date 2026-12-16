@@ -3,7 +3,7 @@ import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
 import { CALENDLY_MARKET, CALENDLY_SELLER } from "@/lib/calendly";
-import CalendlySection from "@/components/sections/CalendlySection";
+import CalendlyTabbedHub from "@/components/sections/CalendlyTabbedHub";
 
 export const metadata = generatePageMetadata({
   ...PAGE_SEO.marketReport,
@@ -44,8 +44,12 @@ export default function MarketReportPage() {
           Request a tailored report: {PHONE.marketing} or book below.
         </p>
       </LuxuryInteriorPage>
-      <CalendlySection eventKey={CALENDLY_MARKET} utmContent="market-report-buyer" />
-      <CalendlySection eventKey={CALENDLY_SELLER} utmContent="market-report-seller" />
+      <CalendlyTabbedHub
+        items={[
+          { eventKey: CALENDLY_MARKET, utmContent: "market-report-buyer" },
+          { eventKey: CALENDLY_SELLER, utmContent: "market-report-seller" },
+        ]}
+      />
     </>
   );
 }

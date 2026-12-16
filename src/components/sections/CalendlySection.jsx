@@ -1,5 +1,6 @@
 import { CALENDLY_EVENTS } from "@/lib/calendly";
 import CalendlyEmbed from "@/components/widgets/CalendlyEmbed";
+import LazyWhenVisible from "@/components/ui/LazyWhenVisible";
 import { AGENT } from "@/lib/constants";
 
 export default function CalendlySection({
@@ -26,7 +27,9 @@ export default function CalendlySection({
           {event.durationLabel} · {AGENT.name}
         </p>
         <p className="mb-6 text-base text-gray-200 md:text-lg">{event.description}</p>
-        <CalendlyEmbed eventKey={eventKey} utmContent={utmContent} />
+        <LazyWhenVisible minHeight={700} rootMargin="200px 0px">
+          <CalendlyEmbed eventKey={eventKey} utmContent={utmContent} />
+        </LazyWhenVisible>
       </div>
     </section>
   );
