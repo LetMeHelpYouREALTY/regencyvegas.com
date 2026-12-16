@@ -17,6 +17,21 @@ body {
   color: var(--foreground);
 }
 
+/* Lighthouse: links in text blocks need more than color (underline) */
+footer a[href],
+main a[href].font-semibold,
+main .text-gray-200 a[href],
+main .text-gray-300 a[href] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+footer a[href]:hover,
+main .text-gray-200 a[href]:hover,
+main .text-gray-300 a[href]:hover {
+  text-decoration-thickness: 2px;
+}
+
 h1,
 h2,
 h3,

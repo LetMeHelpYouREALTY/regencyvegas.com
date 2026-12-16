@@ -22,7 +22,7 @@ export default function CalendlySection({
         >
           {event.title}
         </Heading>
-        <p className="mb-2 text-sm font-medium uppercase tracking-wide text-amber-400">
+        <p className="mb-2 text-sm font-medium uppercase tracking-wide text-amber-200">
           {event.durationLabel} · {AGENT.name}
         </p>
         <p className="mb-6 text-base text-gray-200 md:text-lg">{event.description}</p>

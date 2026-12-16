@@ -1,6 +1,5 @@
 import { Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
-import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -21,16 +20,16 @@ const playfair = Playfair_Display({
 
 export const metadata = baseMetadata;
 
+const GTM_ID = "GTM-WBDMTNL4";
+const GA_ID = "G-L03F985VF0";
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <GoogleTagManager gtmId="GTM-WBDMTNL4" />
       <head>
-        {/* Preconnect to external resources for faster loading */}
         <link rel="preconnect" href="https://em.realscout.com" crossOrigin="" />
         <link rel="preconnect" href="https://www.realscout.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://assets.calendly.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://d1buiexcd5gara.cloudfront.net" />
         <script
           type="application/ld+json"
@@ -52,20 +51,37 @@ export default function RootLayout({ children }) {
         )}
       </head>
       <body className="font-sans antialiased">
-        {/* Google Analytics */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+
+        <Script id="gtm" strategy="lazyOnload">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
+
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-L03F985VF0"
-          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-L03F985VF0');
+            gtag('config', '${GA_ID}');
           `}
         </Script>
-        
+
         <Script
           src="https://em.realscout.com/widgets/realscout-web-components.umd.js"
           type="module"

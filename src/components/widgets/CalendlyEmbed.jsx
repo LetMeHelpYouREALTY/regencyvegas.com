@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { calendlyUrl } from "@/lib/calendly";
 import { ensureCalendlyReady } from "@/lib/calendly-client";
+import { labelIframesIn } from "@/lib/labeled-iframes";
+import { CALENDLY_EVENTS } from "@/lib/calendly";
 
 function bindCalendlyResize(parentId, minHeight) {
   const onMessage = (event) => {
@@ -39,11 +41,13 @@ export default function CalendlyEmbed({
   const url = calendlyUrl(eventKey, utmContent);
   const parentId = `calendly-inline-${utmContent}`;
   const hostRef = useRef(null);
+  const iframeTitle = CALENDLY_EVENTS[eventKey]?.title ?? "Schedule with Dr. Jan Duffy";
   const [status, setStatus] = useState("loading"); // loading | ready | error
 
   useEffect(() => {
     let cancelled = false;
     let removeResizeListener = () => {};
+    let removeIframeLabels = () => {};
     setStatus("loading");
 
     ensureCalendlyReady().then((ready) => {
@@ -63,6 +67,7 @@ export default function CalendlyEmbed({
       try {
         window.Calendly.initInlineWidget({ url, parentElement: parent });
         removeResizeListener = bindCalendlyResize(parentId, minHeight);
+        removeIframeLabels = labelIframesIn(parent, iframeTitle) ?? (() => {});
 
         const markReady = () => {
           if (!cancelled) setStatus("ready");
@@ -91,8 +96,9 @@ export default function CalendlyEmbed({
     return () => {
       cancelled = true;
       removeResizeListener();
+      removeIframeLabels();
     };
-  }, [url, parentId, utmContent, minHeight]);
+  }, [url, parentId, utmContent, minHeight, iframeTitle]);
 
   if (status === "error") {
     return (
