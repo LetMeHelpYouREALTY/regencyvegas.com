@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navigation from "./Navigation";
 import { PHONE } from "@/lib/constants";
+import { calendlyUrl, CALENDLY_BUYER_TOUR } from "@/lib/calendly";
 import TrackedPhoneLink from "@/components/ui/TrackedPhoneLink";
 
 export default function Header() {
@@ -17,7 +18,7 @@ export default function Header() {
         </Link>
         <div className="flex items-center gap-3 md:gap-6 min-w-0">
           <a
-            href="https://calendly.com/drjanduffy/showing?utm_source=regencyvegas.com&utm_medium=website&utm_content=header"
+            href={calendlyUrl(CALENDLY_BUYER_TOUR, "header")}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm font-semibold text-amber-400 hover:text-amber-500 underline-offset-2 hover:underline whitespace-nowrap"

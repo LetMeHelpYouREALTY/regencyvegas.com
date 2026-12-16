@@ -1,44 +1,37 @@
-import { COMMUNITY, PHONE } from "@/lib/constants";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
+import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
+import { CALENDLY_BUYER_TOUR } from "@/lib/calendly";
 
-export const metadata = generatePageMetadata(PAGE_SEO.nearbyAmenities);
+export const metadata = generatePageMetadata({
+  ...PAGE_SEO.nearbyAmenities,
+  image: "/images/hero-mountain.jpg",
+});
 
 export default function NearbyAmenitiesPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 md:py-16 bg-luxury-black">
-      <BreadcrumbJsonLd items={PAGE_SEO.nearbyAmenities.breadcrumbs} />
-      <h1 className="mb-4 font-playfair text-3xl text-white md:text-4xl">
-        Shopping, Dining &amp; Services Near Regency at Summerlin
-      </h1>
-      <h2 className="mb-3 text-xl font-semibold text-white">
-        Everyday Convenience Minutes from Home
+    <LuxuryInteriorPage
+      heroKey="nearbyAmenities"
+      calendlyEventKey={CALENDLY_BUYER_TOUR}
+      calendlyUtmContent="nearby-amenities"
+      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.nearbyAmenities.breadcrumbs} />}
+    >
+      <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
+        What is near Regency gates?
       </h2>
       <p className="mb-4 text-base text-gray-200 md:text-lg">
-        Living in {COMMUNITY.name} means enjoying a quiet, guard-gated 55+ community
-        while staying close to everything you need. From grocery stores and
-        restaurants to healthcare and entertainment, most daily errands can be
-        completed within a short drive of the community.
+        Quiet guard-gated living with Downtown Summerlin, Red Rock, healthcare, and essentials
+        minutes away.
       </p>
-      <h2 className="mb-3 text-xl font-semibold text-white">
-        Highlights Around {COMMUNITY.name}
-      </h2>
-      <ul className="mb-4 list-disc pl-5 text-base text-gray-200 md:text-lg">
-        <li>Downtown Summerlin for shopping, dining, and events</li>
-        <li>Red Rock Casino for dining, movies, and nightlife</li>
-        <li>Nearby grocery stores, pharmacies, and essential services</li>
-        <li>Access to medical offices and hospital facilities in Summerlin</li>
+      <h3 className="mb-2 text-lg font-semibold text-white">Highlights</h3>
+      <ul className="list-disc pl-5 text-base text-gray-200 md:text-lg">
+        <li>Downtown Summerlin shopping and dining</li>
+        <li>Red Rock Casino entertainment</li>
+        <li>Grocery, pharmacy, and services</li>
+        <li>Summerlin medical offices and hospitals</li>
       </ul>
-      <h3 className="mb-2 text-lg font-semibold text-white">
-        Learn More About the Area
-      </h3>
-      <p className="text-base text-gray-200 md:text-lg">
-        For a curated list of nearby restaurants, golf courses, shopping centers,
-        and healthcare providers that best match your lifestyle, call or text{" "}
-        <span className="font-semibold">{PHONE.marketing}</span>.
-      </p>
-    </main>
+      <p className="mt-4 text-base text-gray-200">Personalized area guide: {PHONE.marketing}.</p>
+    </LuxuryInteriorPage>
   );
 }
-
-

@@ -1,23 +1,32 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
 import FiftyPlusCommunities from "@/components/SeoLinks/FiftyPlusCommunities";
 import TrackedPhoneLink from "@/components/ui/TrackedPhoneLink";
+import { CALENDLY_BUYER_ADVICE } from "@/lib/calendly";
 
-export const metadata = generatePageMetadata(PAGE_SEO.compare);
+export const metadata = generatePageMetadata({
+  ...PAGE_SEO.compare,
+  image: "/images/hero-mountain.jpg",
+});
 
 export default function CompareCommunitiesPage() {
   return (
-    <main className="mx-auto max-w-7xl px-4 py-12 md:py-16 bg-luxury-black">
-      <BreadcrumbJsonLd items={PAGE_SEO.compare.breadcrumbs} />
-      <h1 className="mb-4 font-playfair text-3xl text-white md:text-4xl">
-        Compare Las Vegas 55+ Communities
-      </h1>
-      
-      <p className="mb-8 text-xl text-gray-200 md:text-xl">
-        Choosing the right 55+ community is a major decision. Dr. Jan Duffy specializes in 
-        all Las Vegas active adult neighborhoods and can help you find your perfect match.
+    <LuxuryInteriorPage
+      heroKey="compare"
+      calendlyEventKey={CALENDLY_BUYER_ADVICE}
+      calendlyUtmContent="compare-55"
+      contentClassName="mx-auto max-w-7xl px-4 py-12 md:py-16"
+      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.compare.breadcrumbs} />}
+    >
+      <h2 className="mb-4 font-playfair text-2xl text-white md:text-3xl">
+        How does Regency compare on price, builder, and scale?
+      </h2>
+      <p className="mb-8 text-base text-gray-200 md:text-lg">
+        Dr. Jan Duffy tours multiple 55+ communities with buyers — use this table as a starting
+        point, then schedule a consult to match lifestyle and budget.
       </p>
 
       {/* Comparison Table */}
@@ -177,7 +186,7 @@ export default function CompareCommunitiesPage() {
 
       {/* Related Communities Component */}
       <FiftyPlusCommunities title="Explore Other 55+ Communities" />
-    </main>
+    </LuxuryInteriorPage>
   );
 }
 

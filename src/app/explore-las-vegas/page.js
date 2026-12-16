@@ -1,10 +1,15 @@
-import Link from 'next/link';
-import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
-import { PAGE_SEO, generatePageMetadata } from '@/lib/seo';
-import TrackedPhoneLink from '@/components/ui/TrackedPhoneLink';
-import { PHONE } from '@/lib/constants';
+import Link from "next/link";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
+import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
+import TrackedPhoneLink from "@/components/ui/TrackedPhoneLink";
+import { PHONE } from "@/lib/constants";
+import { CALENDLY_BUYER_ADVICE } from "@/lib/calendly";
 
-export const metadata = generatePageMetadata(PAGE_SEO.exploreLasVegas);
+export const metadata = generatePageMetadata({
+  ...PAGE_SEO.exploreLasVegas,
+  image: "/images/hero-mountain.jpg",
+});
 
 export default function ExploreLasVegas() {
   const networkSites = {
@@ -55,13 +60,19 @@ export default function ExploreLasVegas() {
   };
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-12 md:py-16 bg-luxury-black">
-      <BreadcrumbJsonLd items={PAGE_SEO.exploreLasVegas.breadcrumbs} />
-      <h1 className="mb-4 font-playfair text-3xl text-white md:text-4xl text-center">
-        Explore Las Vegas Real Estate
-      </h1>
-      <p className="mb-12 text-xl text-gray-200 text-center md:text-xl">
-        Dr. Jan Duffy serves all Las Vegas communities. Find your perfect neighborhood.
+    <LuxuryInteriorPage
+      heroKey="exploreLasVegas"
+      calendlyEventKey={CALENDLY_BUYER_ADVICE}
+      calendlyUtmContent="explore-las-vegas"
+      contentClassName="mx-auto max-w-7xl px-4 py-12 md:py-16"
+      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.exploreLasVegas.breadcrumbs} />}
+    >
+      <h2 className="mb-4 text-center font-playfair text-2xl text-white md:text-3xl">
+        Dr. Jan&apos;s Las Vegas network — start in Regency
+      </h2>
+      <p className="mb-12 text-center text-base text-gray-200 md:text-lg">
+        Hyperlocal Regency expertise plus vetted resources across Summerlin, Henderson, and the
+        valley.
       </p>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
@@ -132,7 +143,7 @@ export default function ExploreLasVegas() {
           Compare 55+ Communities →
         </Link>
       </div>
-    </main>
+    </LuxuryInteriorPage>
   );
 }
 

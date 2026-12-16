@@ -7,7 +7,7 @@ export const PHONE = {
 
 export const AGENT = {
   name: "Dr. Jan Duffy",
-  title: "Las Vegas Real Estate Expert",
+  title: "Luxury Regency at Summerlin REALTOR®",
   license: "S.0197614.LLC",
   brokerage: "Berkshire Hathaway HomeServices Nevada Properties",
   realscoutId: "QWdlbnQtMjI1MDUw",

@@ -1,6 +1,6 @@
 import { AGENT, COMMUNITY, PHONE, COLLECTIONS, SITE_URL } from "./constants";
 
-const HOME_META_DESCRIPTION = `Browse ${COMMUNITY.name} 55+ homes in The Cliffs, Summerlin. Guard-gated Toll Brothers community with resort amenities. Call ${PHONE.marketing}.`;
+const HOME_META_DESCRIPTION = `Dr. Jan Duffy, luxury Regency at Summerlin REALTOR®. Toll Brothers 55+ resales, MLS listings, tours & pricing in The Cliffs. Call ${PHONE.marketing}.`;
 
 const BRAND_TITLE_SUFFIX = ` | ${AGENT.name}`;
 const MAX_TITLE_LENGTH = 60;
@@ -30,7 +30,7 @@ export const baseMetadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: `%s${BRAND_TITLE_SUFFIX}`,
-    default: "Regency at Summerlin 55+ Homes for Sale in Las Vegas",
+    default: "Luxury Regency at Summerlin Homes | Dr. Jan Duffy",
   },
   description: HOME_META_DESCRIPTION,
   keywords: [
@@ -106,7 +106,7 @@ export function generatePageMetadata({ title, description, path, image }) {
 
 export const PAGE_SEO = {
   home: {
-    title: "Regency at Summerlin 55+ Homes for Sale in Las Vegas",
+    title: "Luxury Regency at Summerlin Homes | Dr. Jan Duffy",
     description: HOME_META_DESCRIPTION,
     path: "/",
   },

@@ -5,7 +5,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { baseMetadata } from "@/lib/seo";
-import { agentSchema, reviewSchema } from "@/lib/schema";
+import { agentSchema, localBusinessSchema, reviewSchema } from "@/lib/schema";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -28,11 +28,21 @@ export default function RootLayout({ children }) {
       <head>
         {/* Preconnect to external resources for faster loading */}
         <link rel="preconnect" href="https://em.realscout.com" crossOrigin="" />
+        <link rel="preconnect" href="https://www.realscout.com" crossOrigin="" />
+        <link rel="preconnect" href="https://assets.calendly.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://assets.calendly.com/assets/external/widget.css"
+        />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://d1buiexcd5gara.cloudfront.net" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(agentSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         {reviewSchema && (
           <script
@@ -56,6 +66,11 @@ export default function RootLayout({ children }) {
           `}
         </Script>
         
+        <Script
+          src="https://em.realscout.com/widgets/realscout-web-components.umd.js"
+          type="module"
+          strategy="lazyOnload"
+        />
         <Header />
         {children}
         <Footer />

@@ -47,12 +47,40 @@ const openingHoursSpecification = [
   },
 ];
 
+export const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${SITE_URL}/#localbusiness`,
+  name: `${AGENT.name} — ${COMMUNITY.name} Real Estate`,
+  image: `${SITE_URL}/images/hero-mountain.jpg`,
+  telephone: PHONE.marketing,
+  email: AGENT.email,
+  url: SITE_URL,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: BUSINESS.streetAddress,
+    addressLocality: BUSINESS.city,
+    addressRegion: BUSINESS.state,
+    postalCode: BUSINESS.zipCode,
+    addressCountry: "US",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: "36.066444",
+    longitude: "-115.313180",
+  },
+  openingHoursSpecification,
+  priceRange: `$${(COMMUNITY.price.min / 1000).toFixed(0)}K–$${(
+    COMMUNITY.price.max / 1000000
+  ).toFixed(1)}M`,
+};
+
 export const agentSchema = {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
   "@id": AGENT_SCHEMA_ID,
   name: AGENT.name,
-  description: `Las Vegas real estate expert specializing in ${COMMUNITY.name}, a Toll Brothers 55+ guard-gated community in Summerlin.`,
+  description: `Luxury Las Vegas REALTOR® and ${COMMUNITY.name} specialist helping buyers find guard-gated Toll Brothers resale homes and sellers maximize equity in The Cliffs, Summerlin.`,
   telephone: PHONE.marketing,
   email: AGENT.email,
   url: SITE_URL,
@@ -92,8 +120,16 @@ export const agentSchema = {
     "https://drjanduffyreviews.com",
     "https://askdrjanduffy.com",
   ],
-  ...(BUSINESS.reviews.count > 0 && {
-  }),
+  parentOrganization: {
+    "@type": "Organization",
+    name: AGENT.brokerage,
+  },
+  knowsAbout: [
+    COMMUNITY.name,
+    "Toll Brothers resale homes",
+    "Summerlin 55+ communities",
+    "Regency HOA and amenities",
+  ],
 };
 
 export const reviewSchema =

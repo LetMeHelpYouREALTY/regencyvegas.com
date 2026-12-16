@@ -1,19 +1,26 @@
 import Link from "next/link";
+import Image from "next/image";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COLLECTIONS, COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
+import { CALENDLY_BUYER_ADVICE } from "@/lib/calendly";
 
-export const metadata = generatePageMetadata(PAGE_SEO.floorPlans);
+export const metadata = generatePageMetadata({
+  ...PAGE_SEO.floorPlans,
+  image: "/images/photos/regency-summit_370.png",
+});
 
 export default function FloorPlansPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 md:py-16 bg-luxury-black">
-      <BreadcrumbJsonLd items={PAGE_SEO.floorPlans.breadcrumbs} />
-      <h1 className="mb-4 font-playfair text-3xl text-white md:text-4xl">
-        Regency at Summerlin Floor Plans
-      </h1>
-      <h2 className="mb-3 text-xl font-semibold text-white">
-        Compare All 9 Single-Story Floor Plans
+    <LuxuryInteriorPage
+      heroKey="floorPlans"
+      calendlyEventKey={CALENDLY_BUYER_ADVICE}
+      calendlyUtmContent="floor-plans"
+      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.floorPlans.breadcrumbs} />}
+    >
+      <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
+        Nine single-story plans across three collections
       </h2>
       <p className="mb-4 text-base text-gray-200 md:text-lg">
         {COMMUNITY.name} offers nine thoughtfully designed single-story floor plans
@@ -22,9 +29,30 @@ export default function FloorPlansPage() {
         suites, and outdoor spaces that embrace the desert climate and mountain
         views.
       </p>
-      <h2 className="mb-3 text-xl font-semibold text-white">
-        Floor Plan Collections at a Glance
-      </h2>
+      <div className="mb-8 grid gap-4 md:grid-cols-3">
+        <Image
+          src="/images/photos/regency-summit_370.png"
+          alt="Summit Collection floor plan Regency Summerlin"
+          width={280}
+          height={180}
+          className="rounded-lg border border-stone-700 object-cover"
+        />
+        <Image
+          src="/images/photos/regency-palisade_370.png"
+          alt="Palisades Collection floor plan Regency Summerlin"
+          width={280}
+          height={180}
+          className="rounded-lg border border-stone-700 object-cover"
+        />
+        <Image
+          src="/images/photos/regency-pinnacle_370.png"
+          alt="Pinnacle Collection floor plan Regency Summerlin"
+          width={280}
+          height={180}
+          className="rounded-lg border border-stone-700 object-cover"
+        />
+      </div>
+      <h3 className="mb-3 text-lg font-semibold text-white">Collections at a glance</h3>
       <div className="grid gap-6 md:grid-cols-3 text-base text-gray-200 md:text-lg">
         <div className="rounded-lg border border-stone-700 bg-luxury-900 p-4">
           <h3 className="mb-1 text-lg font-semibold text-white">
@@ -130,7 +158,7 @@ export default function FloorPlansPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </LuxuryInteriorPage>
   );
 }
 
