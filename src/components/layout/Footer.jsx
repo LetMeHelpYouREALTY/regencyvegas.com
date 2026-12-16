@@ -45,7 +45,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <span className="text-amber-400 font-semibold">Regency at Summerlin</span>
-                <span className="ml-2 text-xs text-gray-500">(You&apos;re here)</span>
+                <span className="ml-2 text-xs text-gray-400">(You&apos;re here)</span>
               </li>
               <li>
                 <a
@@ -485,7 +485,7 @@ export default function Footer() {
           &quot;Let Me Help You!&quot; — Empower, Protect, Stress-Free Home Buying & Selling
         </p>
         <p className="mt-2">
-          <Link href="/sitemap.xml" className="text-xs text-gray-500 hover:text-amber-400">
+          <Link href="/sitemap.xml" className="text-xs text-gray-400 underline hover:text-amber-400">
             XML sitemap
           </Link>
         </p>

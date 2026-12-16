@@ -32,6 +32,12 @@ main .text-gray-300 a[href]:hover {
   text-decoration-thickness: 2px;
 }
 
+/* Amber CTAs: darker text meets contrast on gold buttons (PSI a11y) */
+a.bg-amber-500,
+button.bg-amber-500 {
+  color: #0a0a0a;
+}
+
 h1,
 h2,
 h3,

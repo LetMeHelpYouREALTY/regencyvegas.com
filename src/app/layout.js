@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ThirdPartyIframeLabels from "@/components/seo/ThirdPartyIframeLabels";
 import { baseMetadata } from "@/lib/seo";
 import { agentSchema, localBusinessSchema, reviewSchema, websiteSchema } from "@/lib/schema";
 
@@ -87,6 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           type="module"
           strategy="afterInteractive"
         />
+        <ThirdPartyIframeLabels />
         <Header />
         {children}
         <Footer />
