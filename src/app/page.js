@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import Script from "next/script";
-import RealScoutListings from "@/components/widgets/RealScoutListings";
+import PostHeroListings from "@/components/sections/PostHeroListings";
+import CalendlySection from "@/components/sections/CalendlySection";
+import { CALENDLY_BUYER_TOUR, CALENDLY_BUYER_ADVICE, CALENDLY_SELLER } from "@/lib/calendly";
 import RealScoutSimpleSearch from "@/components/widgets/RealScoutSimpleSearch";
 import TrackedPhoneLink from "@/components/ui/TrackedPhoneLink";
 import TrackedEmailLink from "@/components/ui/TrackedEmailLink";
@@ -107,11 +108,6 @@ const amenities = [
 export default function HomePage() {
   return (
     <main>
-      <Script
-        src="https://em.realscout.com/widgets/realscout-web-components.umd.js"
-        type="module"
-        strategy="lazyOnload"
-      />
       {/* Hero */}
       <section className="relative overflow-hidden">
         <Image
@@ -132,12 +128,12 @@ export default function HomePage() {
                 {COMMUNITY.name} · 55+ Luxury in {COMMUNITY.village}
               </p>
               <h1 className="mb-4 font-playfair text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
-                Regency at Summerlin Homes for Sale
+                Luxury Regency at Summerlin Homes — Dr. Jan Duffy
               </h1>
               <p className="mb-8 text-base text-gray-100 md:text-lg">
-                Discover low-maintenance, single-story homes Built by Toll Brothers in a
-                guard-gated 55+ community with resort-style amenities, sweeping Red Rock and city
-                views, and lock-and-leave convenience in the heart of The Cliffs.
+                Your Regency specialist for Toll Brothers resale homes in guard-gated 55+ living —
+                live MLS search, private tours, and subdivision-level guidance in The Cliffs,
+                Summerlin.
               </p>
               <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Link
@@ -158,6 +154,12 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <PostHeroListings />
+
+      <CalendlySection eventKey={CALENDLY_BUYER_TOUR} utmContent="home-showing" />
+      <CalendlySection eventKey={CALENDLY_BUYER_ADVICE} utmContent="home-buyer-consult" />
+      <CalendlySection eventKey={CALENDLY_SELLER} utmContent="home-listing" />
 
       {/* Quick stats */}
       <section className="bg-luxury-black py-8 md:py-10">
@@ -489,21 +491,6 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Listings */}
-      <section className="bg-luxury-black py-16 md:py-20">
-        <div className="mx-auto max-w-6xl px-4">
-          <h2 className="mb-3 text-center font-playfair text-3xl text-white md:text-4xl">
-            Homes for Sale in Regency at Summerlin
-          </h2>
-          <p className="mx-auto mb-10 max-w-2xl text-center text-base text-gray-200 md:text-lg">
-            Included below are homes for sale and real estate in {COMMUNITY.name}. Click
-            any property for full details, photos, and the option to request a private
-            tour.
-          </p>
-          <RealScoutListings />
         </div>
       </section>
 

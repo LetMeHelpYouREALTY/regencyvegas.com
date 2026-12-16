@@ -1,21 +1,37 @@
 import Link from "next/link";
+import Image from "next/image";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
 import TrackedPhoneLink from "@/components/ui/TrackedPhoneLink";
+import { CALENDLY_BUYER_TOUR } from "@/lib/calendly";
 
-export const metadata = generatePageMetadata(PAGE_SEO.buyingGuide);
+export const metadata = generatePageMetadata({
+  ...PAGE_SEO.buyingGuide,
+  image: "/images/photos/regency-summit_370.png",
+});
 
 export default function BuyingGuidePage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 md:py-16 bg-luxury-black">
-      <BreadcrumbJsonLd items={PAGE_SEO.buyingGuide.breadcrumbs} />
-      <h1 className="mb-4 font-playfair text-3xl text-white md:text-4xl">
-        How to Buy a Home in Regency at Summerlin
-      </h1>
-      <h2 className="mb-4 text-xl font-semibold text-white">
-        Why Buyers Choose {COMMUNITY.name}
-      </h2>
+    <LuxuryInteriorPage
+      heroKey="buyingGuide"
+      calendlyEventKey={CALENDLY_BUYER_TOUR}
+      calendlyUtmContent="buying-guide"
+      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.buyingGuide.breadcrumbs} />}
+    >
+      <div className="mb-8 grid gap-8 md:grid-cols-2 md:items-center">
+        <h2 className="font-playfair text-2xl text-white md:text-3xl">
+          Why buyers choose {COMMUNITY.name}
+        </h2>
+        <Image
+          src="/images/photos/regency-summit_370.png"
+          alt="Buy a luxury home in Regency at Summerlin Las Vegas"
+          width={480}
+          height={320}
+          className="rounded-xl border border-stone-700 object-cover md:col-span-1"
+        />
+      </div>
       <div className="mb-8 rounded-2xl border border-stone-700 bg-luxury-900 p-6 shadow-soft">
         <ul className="space-y-3 text-base text-gray-200 md:text-lg">
           <li className="flex items-start">
@@ -101,19 +117,6 @@ export default function BuyingGuidePage() {
         {COMMUNITY.name}, call or text{" "}
         <span className="font-semibold">{PHONE.marketing}</span> today.
       </p>
-      <p className="mt-4 text-base text-gray-200 md:text-lg">
-        Prefer to pick a time?{" "}
-        <a
-          href="https://calendly.com/drjanduffy/showing?utm_source=regencyvegas.com&utm_medium=website&utm_content=buying-guide"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-amber-400 hover:text-amber-500 underline-offset-2 hover:underline"
-        >
-          Book a private showing with Dr. Jan Duffy
-        </a>
-        .
-      </p>
-
       {/* Contextual Links Section */}
       <section className="mt-12 p-6 bg-luxury-900 rounded-lg border border-stone-700">
         <h2 className="text-xl font-playfair font-bold text-white mb-4">
@@ -149,7 +152,7 @@ export default function BuyingGuidePage() {
           to ensure a smooth transition.
         </p>
       </section>
-    </main>
+    </LuxuryInteriorPage>
   );
 }
 

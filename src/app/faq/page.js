@@ -1,8 +1,10 @@
 import { AGENT, COMMUNITY, PHONE } from "@/lib/constants";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
 import { generateFAQSchema } from "@/lib/schema";
 import TrackedPhoneLink from "@/components/ui/TrackedPhoneLink";
+import { CALENDLY_BUYER_ADVICE } from "@/lib/calendly";
 
 const buyerFaqs = [
   {
@@ -74,27 +76,33 @@ const allFaqs = [...buyerFaqs, ...sellerFaqs, ...generalFaqs];
 
 const faqSchema = generateFAQSchema(allFaqs);
 
-export const metadata = generatePageMetadata(PAGE_SEO.faq);
+export const metadata = generatePageMetadata({
+  ...PAGE_SEO.faq,
+  image: "/images/photos/regency-palisade_370.png",
+});
 
 export default function FaqPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 md:py-16 bg-luxury-black">
-      <BreadcrumbJsonLd items={PAGE_SEO.faq.breadcrumbs} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <h1 className="mb-4 font-playfair text-3xl text-white md:text-4xl">
-        Regency at Summerlin FAQ
-      </h1>
-      <h2 className="mb-3 text-xl font-semibold text-white">
-        Common Questions About Living in Regency at Summerlin
+    <LuxuryInteriorPage
+      heroKey="faq"
+      calendlyEventKey={CALENDLY_BUYER_ADVICE}
+      calendlyUtmContent="faq"
+      extraHead={
+        <>
+          <BreadcrumbJsonLd items={PAGE_SEO.faq.breadcrumbs} />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          />
+        </>
+      }
+    >
+      <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
+        Common questions about {COMMUNITY.name}
       </h2>
       <p className="mb-8 text-base text-gray-200 md:text-lg">
-        Below are answers to frequently asked questions about{" "}
-        {COMMUNITY.name}, organized by topic. If you don&apos;t see your question here, reach out
-        anytime—our goal is to make your decision as clear and confident as
-        possible.
+        Concise answers for buyers, sellers, and residents — optimized for search and AI assistants.
+        Need detail on your situation? {AGENT.name} at {PHONE.marketing}.
       </p>
 
       {/* Buyer FAQs */}
@@ -174,7 +182,7 @@ export default function FaqPage() {
           . We&apos;re here to help you navigate every aspect of buying or selling in {COMMUNITY.name}.
         </p>
       </div>
-    </main>
+    </LuxuryInteriorPage>
   );
 }
 

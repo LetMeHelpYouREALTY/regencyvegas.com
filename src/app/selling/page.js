@@ -1,73 +1,70 @@
+import Image from "next/image";
 import { COMMUNITY, PHONE } from "@/lib/constants";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
+import { CALENDLY_SELLER } from "@/lib/calendly";
 
-export const metadata = generatePageMetadata(PAGE_SEO.selling);
+export const metadata = generatePageMetadata({
+  ...PAGE_SEO.selling,
+  image: "/images/photos/regency-pinnacle_370.png",
+});
 
 export default function SellingPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 md:py-16 bg-luxury-black">
-      <BreadcrumbJsonLd items={PAGE_SEO.selling.breadcrumbs} />
-      <h1 className="mb-4 font-playfair text-3xl text-white md:text-4xl">
-        Sell Your Regency at Summerlin Home
-      </h1>
-      <h2 className="mb-3 text-xl font-semibold text-white">
-        Maximize Your Return in a High-Demand 55+ Community
-      </h2>
-      <p className="mb-4 text-base text-gray-200 md:text-lg">
-        Homes in {COMMUNITY.name} are highly sought after, and the right pricing and
-        marketing strategy can make a meaningful difference in your final sale price.
-        We combine hyper-local knowledge, data-driven market analysis, and targeted
-        55+ marketing to position your home for success.
-      </p>
-      <h2 className="mb-3 text-xl font-semibold text-white">
-        What&apos;s Included with Our Listing Services
-      </h2>
-      <ul className="mb-4 list-disc pl-5 text-base text-gray-200 md:text-lg">
-        <li>Comprehensive pricing analysis using recent Regency sales</li>
-        <li>Professional photography and optional video/virtual tours</li>
-        <li>Targeted marketing to active adult and relocation buyers</li>
-        <li>Staging recommendations and showing strategy</li>
-      </ul>
-      <h3 className="mb-2 text-lg font-semibold text-white">
-        What&apos;s My Regency at Summerlin Home Worth?
-      </h3>
-      <p className="text-base text-gray-200 md:text-lg">
-        To receive a personalized valuation and strategy session for your{" "}
-        {COMMUNITY.name} home, call or text{" "}
-        <span className="font-semibold">{PHONE.marketing}</span>. We&apos;ll
-        discuss timing, preparation, and what today&apos;s buyers are looking for in
-        this community.
-      </p>
-      <p className="mt-4 text-base text-gray-200 md:text-lg">
-        <a
-          href="https://calendly.com/drjanduffy/listing-consultation?utm_source=regencyvegas.com&utm_medium=website&utm_content=selling-valuation"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-amber-400 hover:text-amber-500 underline-offset-2 hover:underline"
-        >
-          Book a listing consultation with Dr. Jan Duffy
-        </a>
-        .
-      </p>
+    <LuxuryInteriorPage
+      heroKey="selling"
+      calendlyEventKey={CALENDLY_SELLER}
+      calendlyUtmContent="selling"
+      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.selling.breadcrumbs} />}
+    >
+      <div className="grid gap-10 md:grid-cols-2 md:items-center">
+        <div>
+          <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
+            How do you maximize Regency resale value?
+          </h2>
+          <p className="mb-4 text-base text-gray-200 md:text-lg">
+            Subdivision-level comps, 55+ buyer targeting, and showing plans tuned to what relocators
+            pay premiums for in {COMMUNITY.name}.
+          </p>
+          <h3 className="mb-2 text-lg font-semibold text-white">Listing services include</h3>
+          <ul className="mb-4 list-disc pl-5 text-base text-gray-200 md:text-lg">
+            <li>Pricing from recent Regency closings, not portal estimates</li>
+            <li>Professional media and optional virtual tours</li>
+            <li>Relocation and active-adult marketing</li>
+            <li>Staging and showing strategy</li>
+          </ul>
+          <p className="text-base text-gray-200 md:text-lg">
+            Call{" "}
+            <a href={`tel:${PHONE.marketing.replace(/-/g, "")}`} className="font-semibold text-amber-400">
+              {PHONE.marketing}
+            </a>{" "}
+            or book a listing consult below.
+          </p>
+        </div>
+        <Image
+          src="/images/photos/regency-pinnacle_370.png"
+          alt="Sell Regency at Summerlin luxury home with Dr Jan Duffy"
+          width={560}
+          height={360}
+          className="rounded-2xl border border-stone-700 object-cover"
+        />
+      </div>
 
-      {/* Contextual Links Section */}
-      <section className="mt-12 p-6 bg-navy-900 rounded-lg border border-stone-700">
-        <h2 className="text-xl font-playfair font-bold text-white mb-4">
-          Need to Sell Quickly?
-        </h2>
-        <p className="text-gray-200 mb-4 text-base md:text-lg">
-          If you need a fast, hassle-free sale, Dr. Jan Duffy also offers:
+      <section className="mt-12 rounded-lg border border-stone-700 bg-luxury-900 p-6">
+        <h2 className="mb-4 font-playfair text-xl text-white">Need a faster path?</h2>
+        <p className="mb-4 text-gray-200">
+          Dr. Jan Duffy also coordinates cash offers and estate transitions when timing is tight.
         </p>
-        <ul className="space-y-2 text-base text-gray-200 md:text-lg">
+        <ul className="space-y-2 text-base text-gray-200">
           <li>
             <a
               href="https://speedycashhomeoffers.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-amber-400 hover:text-amber-500 hover:underline transition-colors"
+              className="text-amber-400 hover:underline"
             >
-              Cash offers in 24-48 hours →
+              Cash offers in 24–48 hours →
             </a>
           </li>
           <li>
@@ -75,25 +72,13 @@ export default function SellingPage() {
               href="https://wealthtransitionplanning.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-amber-400 hover:text-amber-500 hover:underline transition-colors"
+              className="text-amber-400 hover:underline"
             >
-              Estate & probate property sales →
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://probaterealestatesales.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber-400 hover:text-amber-500 hover:underline transition-colors"
-            >
-              Probate real estate services →
+              Estate &amp; probate property sales →
             </a>
           </li>
         </ul>
       </section>
-    </main>
+    </LuxuryInteriorPage>
   );
 }
-
-

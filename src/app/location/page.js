@@ -1,21 +1,27 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
 import { BUSINESS, COMMUNITY, PHONE } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
 import GoogleMapEmbed from "@/components/ui/GoogleMapEmbed";
 import GoogleActionButtons from "@/components/ui/GoogleActionButtons";
+import { CALENDLY_BUYER_TOUR } from "@/lib/calendly";
 
-export const metadata = generatePageMetadata(PAGE_SEO.location);
+export const metadata = generatePageMetadata({
+  ...PAGE_SEO.location,
+  image: "/images/hero-mountain.jpg",
+});
 
 export default function LocationPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 md:py-16 bg-luxury-black">
-      <BreadcrumbJsonLd items={PAGE_SEO.location.breadcrumbs} />
-      <h1 className="mb-4 font-playfair text-3xl text-white md:text-4xl">
-        Regency at Summerlin Location
-      </h1>
-      <h2 className="mb-3 text-xl font-semibold text-white">
-        In the Heart of The Cliffs Village, Summerlin South
+    <LuxuryInteriorPage
+      heroKey="location"
+      calendlyEventKey={CALENDLY_BUYER_TOUR}
+      calendlyUtmContent="location"
+      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.location.breadcrumbs} />}
+    >
+      <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
+        The Cliffs village, Summerlin South ({COMMUNITY.zipCode})
       </h2>
       <p className="mb-4 text-base text-gray-200 md:text-lg">
         {COMMUNITY.name} is located in The Cliffs village of Summerlin South, zip{" "}
@@ -122,7 +128,7 @@ export default function LocationPage() {
           </li>
         </ul>
       </section>
-    </main>
+    </LuxuryInteriorPage>
   );
 }
 

@@ -1,64 +1,83 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
-import { AGENT, COMMUNITY, PHONE } from "@/lib/constants";
+import LuxuryInteriorPage from "@/components/sections/LuxuryInteriorPage";
+import { AGENT, COMMUNITY, PHONE, BUSINESS } from "@/lib/constants";
 import { PAGE_SEO, generatePageMetadata } from "@/lib/seo";
+import { CALENDLY_BUYER_ADVICE } from "@/lib/calendly";
 import FiftyPlusCommunities from "@/components/SeoLinks/FiftyPlusCommunities";
+import Image from "next/image";
 
-export const metadata = generatePageMetadata(PAGE_SEO.about);
+export const metadata = generatePageMetadata({
+  ...PAGE_SEO.about,
+  image: "/images/hero-mountain.jpg",
+});
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 md:py-16 bg-luxury-black">
-      <BreadcrumbJsonLd items={PAGE_SEO.about.breadcrumbs} />
-      <h1 className="mb-4 font-playfair text-3xl text-white md:text-4xl">
-        About {AGENT.name}
-      </h1>
-      <h2 className="mb-3 text-xl font-semibold text-white">
-        Las Vegas Real Estate Expert &amp; {COMMUNITY.name} Specialist
-      </h2>
-      <p className="mb-4 text-base text-gray-200 md:text-lg">
-        {AGENT.name} is a top-producing Las Vegas real estate professional with a
-        Ph.D. in Market Research, more than $127M in closed sales, and over 500
-        families served. As a dedicated {COMMUNITY.name} specialist, she combines
-        data-driven insight with deep local knowledge to help clients navigate
-        complex decisions with clarity and confidence.
-      </p>
-      <h2 className="mb-3 text-xl font-semibold text-white">
-        A Focus on 55+ and Luxury Communities
-      </h2>
-      <p className="mb-4 text-base text-gray-200 md:text-lg">
-        From pricing analysis and marketing strategy to contract negotiation and
-        relocation support, {AGENT.name} offers full-service representation tailored
-        to the needs of luxury and active adult buyers and sellers. Her expertise in
-        {COMMUNITY.name} and surrounding 55+ neighborhoods ensures that clients
-        understand all of their options before making a move.
-      </p>
-      <h3 className="mb-2 text-lg font-semibold text-white">
-        Connect with {AGENT.name}
-      </h3>
-      <p className="mb-4 text-base text-gray-200 md:text-lg">
+    <LuxuryInteriorPage
+      heroKey="about"
+      calendlyEventKey={CALENDLY_BUYER_ADVICE}
+      calendlyUtmContent="about"
+      extraHead={<BreadcrumbJsonLd items={PAGE_SEO.about.breadcrumbs} />}
+    >
+      <div className="grid gap-10 md:grid-cols-2 md:items-start">
+        <div>
+          <h2 className="mb-3 font-playfair text-2xl text-white md:text-3xl">
+            Who helps you find a home in Regency?
+          </h2>
+          <p className="mb-4 text-base leading-relaxed text-gray-200 md:text-lg">
+            {AGENT.name} is a top-producing Las Vegas luxury REALTOR® with a Ph.D. in market
+            research, $127M+ in closed sales, and 500+ families served. She focuses on{" "}
+            {COMMUNITY.name} resales — pricing, tours, and negotiation inside this guard-gated Toll
+            Brothers 55+ address.
+          </p>
+          <h3 className="mb-2 text-lg font-semibold text-white">Regency-first buyer services</h3>
+          <p className="mb-4 text-base text-gray-200 md:text-lg">
+            Collection comparisons, HOA education, showing strategy, and offer structure backed by
+            subdivision comps — not generic city averages.
+          </p>
+          <h3 className="mb-2 text-lg font-semibold text-white">Seller representation in Regency</h3>
+          <p className="text-base text-gray-200 md:text-lg">
+            Marketing to qualified 55+ and relocation buyers, premium photography, and pricing tied to
+            what buyers paid on the same streets.
+          </p>
+        </div>
+        <div className="overflow-hidden rounded-2xl border border-stone-700 bg-luxury-900">
+          <Image
+            src="/images/photos/regency-community.jpg"
+            alt="Dr Jan Duffy Regency at Summerlin luxury realtor community clubhouse"
+            width={640}
+            height={420}
+            className="h-56 w-full object-cover md:h-64"
+          />
+          <div className="p-6">
+            <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-amber-400">
+              NAP — matches Google Business Profile
+            </h3>
+            <p className="text-sm text-gray-200">{BUSINESS.fullAddress}</p>
+            <p className="mt-2 text-sm text-gray-200">
+              <a href={`tel:${PHONE.marketing.replace(/-/g, "")}`} className="font-semibold text-white">
+                {PHONE.marketing}
+              </a>{" "}
+              · {AGENT.email}
+            </p>
+          </div>
+        </div>
+      </div>
+      <p className="mt-8 text-base text-gray-200 md:text-lg">
         Explore{" "}
-        <Link href="/homes-for-sale" className="font-semibold text-amber-400 hover:text-amber-500 hover:underline">
-          current {COMMUNITY.name} homes for sale
+        <Link href="/homes-for-sale" className="font-semibold text-amber-400 hover:underline">
+          Regency homes for sale
         </Link>{" "}
         or{" "}
-        <Link href="/contact" className="font-semibold text-amber-400 hover:text-amber-500 hover:underline">
-          schedule a consultation
-        </Link>{" "}
-        to discuss your real estate goals.
+        <Link href="/contact" className="font-semibold text-amber-400 hover:underline">
+          book time with {AGENT.name}
+        </Link>
+        .
       </p>
-      <p className="text-base text-gray-200 md:text-lg">
-        To learn more about working with {AGENT.name}, schedule a consultation, or ask
-        questions about {COMMUNITY.name}, call or text{" "}
-        <span className="font-semibold">{PHONE.marketing}</span>.
-      </p>
-
-      {/* Related Communities Section */}
       <div className="mt-12">
-        <FiftyPlusCommunities title="Dr. Jan Duffy Serves All Las Vegas 55+ Communities" />
+        <FiftyPlusCommunities title="Dr. Jan Duffy Serves Las Vegas 55+ Luxury Communities" />
       </div>
-    </main>
+    </LuxuryInteriorPage>
   );
 }
-
-
