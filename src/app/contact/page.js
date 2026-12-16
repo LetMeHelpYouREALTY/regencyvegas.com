@@ -1,4 +1,8 @@
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import AeoContentBlocks from "@/components/seo/AeoContentBlocks";
+import PageStructuredData from "@/components/seo/PageStructuredData";
+import InternalLinkHub from "@/components/seo/InternalLinkHub";
+import { PAGE_AEO_SECTIONS } from "@/lib/page-aeo-sections";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
 import PostHeroListings from "@/components/sections/PostHeroListings";
 import CalendlySection from "@/components/sections/CalendlySection";
@@ -24,13 +28,21 @@ export const metadata = generatePageMetadata({
 export default function ContactPage() {
   const hero = PAGE_HEROES.contact;
 
+  const contactListingAnswer = PAGE_AEO_SECTIONS.contact[0]?.answer;
+
   return (
     <main className="bg-luxury-black">
+      <PageStructuredData
+        path={PAGE_SEO.contact.path}
+        title={PAGE_SEO.contact.title}
+        description={PAGE_SEO.contact.description}
+      />
       <BreadcrumbJsonLd items={PAGE_SEO.contact.breadcrumbs} />
       <LuxuryPageHero {...hero} />
       <PostHeroListings
         title={`Searching ${COMMUNITY.name}? Start With Live Listings`}
         description="See what is active today, then pick the consult that matches your timeline."
+        leadAnswer={contactListingAnswer}
       />
 
       <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
@@ -113,6 +125,8 @@ export default function ContactPage() {
         utmContent="contact-listing"
         headingLevel="h2"
       />
+      <InternalLinkHub seoKey="contact" />
+      <AeoContentBlocks seoKey="contact" />
     </main>
   );
 }

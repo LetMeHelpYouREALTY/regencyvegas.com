@@ -1,9 +1,11 @@
+import Link from "next/link";
 import RealScoutListings from "@/components/widgets/RealScoutListings";
 import { COMMUNITY } from "@/lib/constants";
 
 export default function PostHeroListings({
   title = `Live MLS Listings — ${COMMUNITY.name}`,
   description = `Resale homes in Regency's luxury price range, updated from the Las Vegas MLS via Dr. Jan Duffy's RealScout office feed.`,
+  leadAnswer,
   priceMin = COMMUNITY.price.min,
   priceMax = COMMUNITY.price.max,
   listingStatus = "For Sale",
@@ -20,9 +22,30 @@ export default function PostHeroListings({
         >
           {title}
         </h2>
-        <p className="mb-6 max-w-3xl text-sm text-gray-300 md:text-base">
-          {description}
-        </p>
+        <p className="mb-2 max-w-3xl text-sm text-gray-300 md:text-base">{description}</p>
+        {leadAnswer ? (
+          <p className="mb-6 max-w-3xl text-base font-medium text-amber-100/95 md:text-lg">
+            {leadAnswer}
+          </p>
+        ) : (
+          <p className="mb-6 max-w-3xl text-sm text-gray-400 md:text-base">
+            Serving buyers in {COMMUNITY.zipCode} and The Cliffs, Summerlin South, Las Vegas.{" "}
+            <Link
+              href="/homes-for-sale"
+              className="font-medium text-amber-400/90 underline-offset-2 hover:underline"
+            >
+              Browse Regency MLS listings
+            </Link>{" "}
+            or{" "}
+            <Link
+              href="/floor-plans"
+              className="font-medium text-amber-400/90 underline-offset-2 hover:underline"
+            >
+              compare floor plans
+            </Link>
+            .
+          </p>
+        )}
         <RealScoutListings
           priceMin={priceMin}
           priceMax={priceMax}

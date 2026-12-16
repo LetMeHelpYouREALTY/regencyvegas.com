@@ -85,6 +85,7 @@ export default function FaqPage() {
   return (
     <LuxuryInteriorPage
       heroKey="faq"
+      showAeoBlocks={false}
       calendlyEventKey={CALENDLY_BUYER_ADVICE}
       calendlyUtmContent="faq"
       extraHead={

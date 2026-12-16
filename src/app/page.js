@@ -2,6 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import PostHeroListings from "@/components/sections/PostHeroListings";
 import CalendlySection from "@/components/sections/CalendlySection";
+import AeoContentBlocks from "@/components/seo/AeoContentBlocks";
+import GeoLocalBlock from "@/components/seo/GeoLocalBlock";
+import PageStructuredData from "@/components/seo/PageStructuredData";
+import InternalLinkHub from "@/components/seo/InternalLinkHub";
+import { PAGE_AEO_SECTIONS } from "@/lib/page-aeo-sections";
 import { CALENDLY_BUYER_TOUR, CALENDLY_BUYER_ADVICE, CALENDLY_SELLER } from "@/lib/calendly";
 import RealScoutSimpleSearch from "@/components/widgets/RealScoutSimpleSearch";
 import TrackedPhoneLink from "@/components/ui/TrackedPhoneLink";
@@ -106,8 +111,15 @@ const amenities = [
 ];
 
 export default function HomePage() {
+  const homeListingAnswer = PAGE_AEO_SECTIONS.home[0]?.answer;
+
   return (
     <main>
+      <PageStructuredData
+        path={PAGE_SEO.home.path}
+        title={PAGE_SEO.home.title}
+        description={PAGE_SEO.home.description}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden">
         <Image
@@ -155,7 +167,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <PostHeroListings />
+      <PostHeroListings leadAnswer={homeListingAnswer} />
 
       <CalendlySection eventKey={CALENDLY_BUYER_TOUR} utmContent="home-showing" />
       <CalendlySection eventKey={CALENDLY_BUYER_ADVICE} utmContent="home-buyer-consult" />
@@ -602,6 +614,12 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-6xl px-4 pb-4">
+        <GeoLocalBlock />
+      </div>
+      <InternalLinkHub seoKey="home" />
+      <AeoContentBlocks seoKey="home" />
     </main>
   );
 }

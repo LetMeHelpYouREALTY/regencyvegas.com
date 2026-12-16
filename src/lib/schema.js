@@ -1,6 +1,38 @@
 import { AGENT, BUSINESS, COMMUNITY, PHONE, SITE_URL } from "./constants";
 
 export const AGENT_SCHEMA_ID = `${SITE_URL}/#realestate-agent`;
+export const WEBSITE_SCHEMA_ID = `${SITE_URL}/#website`;
+export const LOCAL_BUSINESS_SCHEMA_ID = `${SITE_URL}/#localbusiness`;
+
+const regencyGeo = {
+  "@type": "GeoCoordinates",
+  latitude: "36.066444",
+  longitude: "-115.313180",
+};
+
+const regencyPlace = {
+  "@type": "Place",
+  name: `${COMMUNITY.name}, Summerlin, Nevada`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: BUSINESS.city,
+    addressRegion: BUSINESS.state,
+    postalCode: COMMUNITY.zipCode,
+    addressCountry: "US",
+  },
+  geo: regencyGeo,
+};
+
+export const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": WEBSITE_SCHEMA_ID,
+  name: `Regency at Summerlin by ${AGENT.name}`,
+  url: SITE_URL,
+  description: `Luxury Regency at Summerlin real estate — MLS listings, tours, and seller services in Summerlin, Las Vegas.`,
+  publisher: { "@id": AGENT_SCHEMA_ID },
+  about: [{ "@id": LOCAL_BUSINESS_SCHEMA_ID }, regencyPlace],
+};
 
 const openingHoursSpecification = [
   {
@@ -50,7 +82,7 @@ const openingHoursSpecification = [
 export const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "@id": `${SITE_URL}/#localbusiness`,
+  "@id": LOCAL_BUSINESS_SCHEMA_ID,
   name: `${AGENT.name} — ${COMMUNITY.name} Real Estate`,
   image: `${SITE_URL}/images/hero-mountain.jpg`,
   telephone: PHONE.marketing,
@@ -64,11 +96,8 @@ export const localBusinessSchema = {
     postalCode: BUSINESS.zipCode,
     addressCountry: "US",
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: "36.066444",
-    longitude: "-115.313180",
-  },
+  geo: regencyGeo,
+  areaServed: [regencyPlace, { "@type": "City", name: "Las Vegas", containedInPlace: { "@type": "State", name: "Nevada" } }],
   openingHoursSpecification,
   priceRange: `$${(COMMUNITY.price.min / 1000).toFixed(0)}K–$${(
     COMMUNITY.price.max / 1000000
@@ -92,15 +121,8 @@ export const agentSchema = {
     postalCode: BUSINESS.zipCode,
     addressCountry: "US",
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: "36.066444",
-    longitude: "-115.313180",
-  },
-  areaServed: {
-    "@type": "Place",
-    name: "Summerlin, Las Vegas, Nevada",
-  },
+  geo: regencyGeo,
+  areaServed: regencyPlace,
   priceRange: `$${(COMMUNITY.price.min / 1000).toFixed(0)}K - $${(
     COMMUNITY.price.max / 1000000
   ).toFixed(1)}M+`,
@@ -178,6 +200,23 @@ export function generateBreadcrumbSchema(items) {
       name: item.name,
       item: `${SITE_URL}${item.path}`,
     })),
+  };
+}
+
+export function generateWebPageSchema({ path, title, description }) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    isPartOf: { "@id": WEBSITE_SCHEMA_ID },
+    about: [{ "@id": AGENT_SCHEMA_ID }, { "@id": LOCAL_BUSINESS_SCHEMA_ID }, regencyPlace],
+    spatialCoverage: regencyPlace,
+    inLanguage: "en-US",
+    publisher: { "@id": AGENT_SCHEMA_ID },
   };
 }
 
