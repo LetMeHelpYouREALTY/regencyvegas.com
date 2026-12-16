@@ -1,8 +1,9 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AGENT, COMMUNITY, PHONE } from "@/lib/constants";
 import TrackedPhoneLink from "@/components/ui/TrackedPhoneLink";
+import { ensureRealScoutOfficeListings } from "@/lib/realscout-client";
 
 export default function RealScoutListings({
   priceMin = COMMUNITY.price.min,
@@ -12,61 +13,34 @@ export default function RealScoutListings({
   propertyTypes = ",SFR",
   className = "",
 }) {
-  const [status, setStatus] = useState(() => {
-    if (
-      typeof window !== "undefined" &&
-      window.customElements?.get("realscout-office-listings")
-    ) {
-      return "ready";
-    }
-    return "loading";
-  }); // loading | ready | error
+  const widgetRef = useRef(null);
+  const instanceId = useId();
+  const [status, setStatus] = useState("loading"); // loading | ready | error
 
   useEffect(() => {
-    if (status !== "loading") return;
+    let cancelled = false;
 
-    if (typeof window === "undefined" || !window.customElements) {
-      const fallbackTimeout = setTimeout(() => {
-        setStatus((current) => (current === "loading" ? "error" : current));
-      }, 10000);
-
-      return () => clearTimeout(fallbackTimeout);
-    }
-
-    const checkId = setInterval(() => {
-      if (window.customElements.get("realscout-office-listings")) {
-        setStatus("ready");
-        clearInterval(checkId);
-      }
-    }, 250);
-
-    const timeoutId = setTimeout(() => {
-      setStatus((current) => (current === "loading" ? "error" : current));
-      clearInterval(checkId);
-    }, 10000);
+    ensureRealScoutOfficeListings()
+      .then(() => {
+        if (!cancelled) setStatus("ready");
+      })
+      .catch(() => {
+        if (!cancelled) setStatus("error");
+      });
 
     return () => {
-      clearInterval(checkId);
-      clearTimeout(timeoutId);
+      cancelled = true;
     };
-  }, [status]);
+  }, []);
 
-  // Fix GLVAR disclaimer text color after widget loads
   useEffect(() => {
-    if (status !== "ready") return;
+    if (status !== "ready" || !widgetRef.current) return;
 
     const fixDisclaimerText = () => {
-      // Find the widget element
-      const widget = document.querySelector("realscout-office-listings");
+      const widget = widgetRef.current;
       if (!widget) return;
-
-      // Try to access shadow root, fallback to widget itself
       const root = widget.shadowRoot || widget;
-
-      // Find and style elements containing disclaimer text
-      const allElements = root.querySelectorAll
-        ? root.querySelectorAll("*")
-        : [];
+      const allElements = root.querySelectorAll ? root.querySelectorAll("*") : [];
       allElements.forEach((el) => {
         const text = el.textContent || "";
         if (
@@ -74,71 +48,52 @@ export default function RealScoutListings({
           text.includes("Greater Las Vegas Association") ||
           text.includes("Information Deemed Reliable")
         ) {
-          // Check if text is white
           const computedStyle = window.getComputedStyle(el);
           const color = computedStyle.color;
           if (
             color === "rgb(255, 255, 255)" ||
             color.includes("255, 255, 255") ||
             el.style.color === "white" ||
-            el.style.color === "#fff" ||
-            el.style.color === "#ffffff" ||
-            el.style.color === "rgb(255, 255, 255)"
+            el.style.color === "#fff"
           ) {
-            el.style.color = "#4b5563"; // gray-600
+            el.style.color = "#4b5563";
             el.style.fontSize = "0.75rem";
           }
         }
       });
     };
 
-    // Use MutationObserver to watch for widget content changes
-    const widget = document.querySelector("realscout-office-listings");
-    if (!widget) return;
-
+    const widget = widgetRef.current;
     const root = widget.shadowRoot || widget;
-    const observer = new MutationObserver(() => {
-      fixDisclaimerText();
-    });
-
-    observer.observe(root, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-    });
-
-    // Run fixes at intervals to catch async content
+    const observer = new MutationObserver(fixDisclaimerText);
+    observer.observe(root, { childList: true, subtree: true, characterData: true });
     const timer1 = setTimeout(fixDisclaimerText, 500);
-    const timer2 = setTimeout(fixDisclaimerText, 1500);
-    const timer3 = setTimeout(fixDisclaimerText, 3000);
-    const interval = setInterval(fixDisclaimerText, 2000);
+    const timer2 = setTimeout(fixDisclaimerText, 2000);
 
     return () => {
       observer.disconnect();
       clearTimeout(timer1);
       clearTimeout(timer2);
-      clearTimeout(timer3);
-      clearInterval(interval);
     };
   }, [status]);
 
   return (
-    <div className={`realscout-container min-h-[320px] w-full ${className}`}>
+    <div className={`realscout-container relative min-h-[320px] w-full ${className}`}>
       {status === "loading" && (
         <div className="flex flex-col items-center justify-center py-16 text-gray-300">
           <div className="relative mb-4 h-12 w-12">
             <div className="absolute inset-0 rounded-full border-4 border-stone-700" />
-            <div className="absolute inset-0 rounded-full border-4 border-amber-500 border-t-transparent animate-spin" />
+            <div className="absolute inset-0 animate-spin rounded-full border-4 border-amber-500 border-t-transparent" />
           </div>
-          <p className="text-base text-gray-200">Loading available Regency at Summerlin homes...</p>
+          <p className="text-base text-gray-200">Loading available Regency at Summerlin homes…</p>
         </div>
       )}
 
       {status === "error" && (
-        <div className="flex flex-col items-center justify-center rounded-xl bg-luxury-900 border border-stone-700 px-4 py-16 text-center">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-stone-700 bg-luxury-900 px-4 py-16 text-center">
           <p className="mb-4 text-base text-gray-200">
-            We&apos;re having trouble loading live listings right now. Please refresh the page
-            or contact us directly for current availability in Regency at Summerlin.
+            We&apos;re having trouble loading live listings. Refresh the page or call for current
+            Regency availability.
           </p>
           <TrackedPhoneLink
             phone={PHONE.marketing}
@@ -150,19 +105,23 @@ export default function RealScoutListings({
         </div>
       )}
 
-      {status === "ready" && (
-        <div className="realscout-widget-wrapper">
-          <realscout-office-listings
-            agent-encoded-id={AGENT.realscoutId}
-            sort-order={sortOrder}
-            listing-status={listingStatus}
-            property-types={propertyTypes}
-            price-min={priceMin.toString()}
-            price-max={priceMax.toString()}
-          />
-        </div>
-      )}
+      <div
+        className={`realscout-widget-wrapper ${status === "ready" ? "" : "sr-only absolute h-0 overflow-hidden opacity-0"}`}
+        aria-hidden={status !== "ready"}
+      >
+        <realscout-office-listings
+          ref={(el) => {
+            widgetRef.current = el;
+          }}
+          key={instanceId}
+          agent-encoded-id={AGENT.realscoutId}
+          sort-order={sortOrder}
+          listing-status={listingStatus}
+          property-types={propertyTypes}
+          price-min={priceMin.toString()}
+          price-max={priceMax.toString()}
+        />
+      </div>
     </div>
   );
 }
-

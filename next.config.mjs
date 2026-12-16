@@ -62,7 +62,7 @@ const nextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://em.realscout.com https://www.realscout.com https://assets.calendly.com https://www.googletagmanager.com https://www.google-analytics.com https://widgetbe.com; connect-src 'self' https://www.realscout.com https://em.realscout.com https://calendly.com https://www.google-analytics.com https://analytics.google.com https://widgetbe.com; frame-src 'self' https://calendly.com https://www.google.com https://maps.google.com; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://assets.calendly.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com;",
+              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://em.realscout.com https://www.realscout.com https://assets.calendly.com https://calendly.com https://www.googletagmanager.com https://www.google-analytics.com https://widgetbe.com; connect-src 'self' https://www.realscout.com https://em.realscout.com https://calendly.com https://assets.calendly.com https://www.google-analytics.com https://analytics.google.com https://widgetbe.com; frame-src 'self' https://calendly.com https://assets.calendly.com https://www.google.com https://maps.google.com; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://assets.calendly.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://assets.calendly.com;",
           },
         ],
       },
