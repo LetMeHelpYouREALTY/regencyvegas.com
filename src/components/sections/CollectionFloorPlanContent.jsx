@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { COMMUNITY, PHONE } from "@/lib/constants";
+import { formatLuxuryPriceShort } from "@/lib/format-price";
 
 export default function CollectionFloorPlanContent({ col, imageSrc, imageAlt }) {
   return (
@@ -36,8 +37,9 @@ export default function CollectionFloorPlanContent({ col, imageSrc, imageAlt }) 
         ))}
       </div>
       <p className="rounded-lg border border-stone-700 bg-luxury-900 p-4 text-base text-gray-200">
-        <span className="font-semibold text-white">Typical resale band:</span> $
-        {(col.priceRange.min / 1000).toFixed(0)}K – ${(col.priceRange.max / 1000).toFixed(0)}K in{" "}
+        <span className="font-semibold text-white">Typical resale band:</span>{" "}
+        {formatLuxuryPriceShort(col.priceRange.min)} – {formatLuxuryPriceShort(col.priceRange.max)}{" "}
+        in{" "}
         {COMMUNITY.name}. Call{" "}
         <a href={`tel:${PHONE.marketing.replace(/-/g, "")}`} className="font-semibold text-amber-400">
           {PHONE.marketing}
