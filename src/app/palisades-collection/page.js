@@ -17,6 +17,8 @@ export default function PalisadesCollectionPage() {
     description: `Larger single-story homes in the ${col.name} at ${COMMUNITY.name}, offering ${col.sqftRange} with ${col.beds} bedrooms plus den and ${col.baths} baths in a luxury 55+ community.`,
     priceMin: col.priceRange.min,
     priceMax: col.priceRange.max,
+    url: PAGE_SEO.palisades.path,
+    image: "/images/photos/regency-palisade_370.png",
   });
 
   return (

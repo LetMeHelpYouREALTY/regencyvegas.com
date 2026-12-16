@@ -237,27 +237,32 @@ export function generateWebPageSchema({ path, title, description }) {
 }
 
 export function generateFloorPlanSchema(plan) {
-  const base = {
+  const pageUrl = plan.url ? `${SITE_URL}${plan.url}` : `${SITE_URL}/homes-for-sale`;
+  const imageUrl = plan.image?.startsWith("http")
+    ? plan.image
+    : `${SITE_URL}${plan.image || "/images/hero-mountain.jpg"}`;
+
+  return {
     "@context": "https://schema.org",
-    "@type": "Product",
+      "@type": "Product",
+    "@id": `${pageUrl}#product`,
     name: `${plan.name} - ${COMMUNITY.name}`,
     description: plan.description,
+    url: pageUrl,
+    image: [imageUrl],
     brand: {
       "@type": "Brand",
       name: "Toll Brothers",
     },
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "USD",
+      lowPrice: plan.priceMin,
+      highPrice: plan.priceMax,
+      offerCount: plan.offerCount ?? 3,
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/homes-for-sale`,
+      itemCondition: "https://schema.org/UsedCondition",
+    },
   };
-  if (plan.priceMin && plan.priceMax) {
-    return {
-      ...base,
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "USD",
-        lowPrice: plan.priceMin,
-        highPrice: plan.priceMax,
-        offerCount: plan.available || "Multiple",
-      },
-    };
-  }
-  return base;
 }

@@ -17,6 +17,8 @@ export default function PinnacleCollectionPage() {
     description: `Premium single-story homes in the ${col.name} at ${COMMUNITY.name}, offering ${col.sqftRange} with designer appointments in a luxury 55+ guard-gated community.`,
     priceMin: col.priceRange.min,
     priceMax: col.priceRange.max,
+    url: PAGE_SEO.pinnacle.path,
+    image: "/images/photos/regency-pinnacle_370.png",
   });
 
   return (

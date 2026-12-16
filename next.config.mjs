@@ -32,10 +32,22 @@ const nextConfig = {
       // Legacy listing routes from the pre-2026 Vite site -> current homes-for-sale page
       { source: "/allproperties", destination: "/homes-for-sale", permanent: true },
       { source: "/properties", destination: "/homes-for-sale", permanent: true },
+      { source: "/listings", destination: "/homes-for-sale", permanent: true },
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/index.html", destination: "/", permanent: true },
     ];
   },
   async headers() {
     return [
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
       {
         source: "/(.*)",
         headers: [

@@ -17,6 +17,8 @@ export default function SummitCollectionPage() {
     description: `Single-story homes in the ${col.name} at ${COMMUNITY.name}, offering ${col.sqftRange} with ${col.beds} bedrooms and ${col.baths} baths in a Toll Brothers 55+ guard-gated community in Las Vegas.`,
     priceMin: col.priceRange.min,
     priceMax: col.priceRange.max,
+    url: PAGE_SEO.summit.path,
+    image: "/images/photos/regency-summit_370.png",
   });
 
   return (
