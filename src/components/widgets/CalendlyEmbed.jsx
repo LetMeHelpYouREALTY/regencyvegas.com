@@ -23,12 +23,10 @@ export default function CalendlyEmbed({
     }
 
     const init = () => {
-      if (window.Calendly?.initInlineWidget) {
-        window.Calendly.initInlineWidget({
-          url,
-          parentElement: document.getElementById(`calendly-inline-${utmContent}`),
-        });
-      }
+      const parent = document.getElementById(`calendly-inline-${utmContent}`);
+      if (!parent || !window.Calendly?.initInlineWidget) return;
+      parent.replaceChildren();
+      window.Calendly.initInlineWidget({ url, parentElement: parent });
     };
 
     if (window.Calendly?.initInlineWidget) {
@@ -50,8 +48,7 @@ export default function CalendlyEmbed({
   return (
     <div
       id={`calendly-inline-${utmContent}`}
-      className={`calendly-inline-widget w-full overflow-hidden rounded-xl border border-stone-700 bg-white ${className}`}
-      data-url={url}
+      className={`w-full overflow-hidden rounded-xl border border-stone-700 bg-white ${className}`}
       style={{ minHeight: `${minHeight}px` }}
     />
   );
