@@ -242,27 +242,35 @@ export function generateFloorPlanSchema(plan) {
     ? plan.image
     : `${SITE_URL}${plan.image || "/images/hero-mountain.jpg"}`;
 
+  // A collection page lists several resale homes, so it is a RealEstateListing,
+  // not a Product (Google: product snippets are for single products, and homes
+  // are not a supported product category).
   return {
     "@context": "https://schema.org",
-      "@type": "Product",
-    "@id": `${pageUrl}#product`,
+    "@type": "RealEstateListing",
+    "@id": `${pageUrl}#listing`,
     name: `${plan.name} - ${COMMUNITY.name}`,
     description: plan.description,
     url: pageUrl,
     image: [imageUrl],
-    brand: {
-      "@type": "Brand",
-      name: "Toll Brothers",
+    about: {
+      "@type": "SingleFamilyResidence",
+      name: `${plan.name} homes by Toll Brothers`,
+      containedInPlace: regencyPlace,
     },
     offers: {
-      "@type": "AggregateOffer",
+      "@type": "Offer",
+      businessFunction: "http://purl.org/goodrelations/v1#Sell",
       priceCurrency: "USD",
-      lowPrice: plan.priceMin,
-      highPrice: plan.priceMax,
-      offerCount: plan.offerCount ?? 3,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "USD",
+        minPrice: plan.priceMin,
+        maxPrice: plan.priceMax,
+      },
       availability: "https://schema.org/InStock",
       url: `${SITE_URL}/homes-for-sale`,
-      itemCondition: "https://schema.org/UsedCondition",
+      seller: { "@id": AGENT_SCHEMA_ID },
     },
   };
 }
